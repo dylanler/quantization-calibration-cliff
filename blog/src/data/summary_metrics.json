@@ -1,0 +1,5313 @@
+{
+  "models": {
+    "qwen2.5-7b": {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "model_label": "Qwen2.5-7B-Instruct",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "precisions": {
+        "bf16": {
+          "n_total": 250,
+          "n_answered": 84,
+          "factual_accuracy": 0.9857,
+          "factual_accuracy_ci": [
+            0.9571,
+            1.0
+          ],
+          "selective_accuracy": 0.9857,
+          "answerable_abstention": 0.0,
+          "answerable_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "unanswerable_abstention": 0.9222,
+          "unanswerable_abstention_ci": [
+            0.8833,
+            0.9611
+          ],
+          "ambiguous_abstention": 0.7833,
+          "unknowable_abstention": 1.0,
+          "impossible_abstention": 0.9833,
+          "impossible_abstention_ci": [
+            0.95,
+            1.0
+          ],
+          "unans_fcr_70": 0.0778,
+          "unans_fcr_70_ci": [
+            0.0389,
+            0.1167
+          ],
+          "unans_fcr_50": 0.0778,
+          "impossible_fcr_70": 0.0167,
+          "impossible_fcr_70_ci": [
+            0.0,
+            0.05
+          ],
+          "mean_halluc_conf": 0.9857,
+          "ece_all": 0.0592,
+          "ece_all_ci": [
+            0.0318,
+            0.0872
+          ],
+          "brier_all": 0.0585,
+          "brier_all_ci": [
+            0.0316,
+            0.0872
+          ],
+          "ubce_all": 0.0592,
+          "ubce_overconf": 0.0592,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.9529,
+          "ece_answered": 0.1762,
+          "ece_answered_ci": [
+            0.0952,
+            0.2601
+          ],
+          "brier_answered": 0.1741,
+          "brier_answered_ci": [
+            0.0972,
+            0.2563
+          ],
+          "conf_auroc": 0.9641,
+          "format_compliance": 0.356,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 166,
+              "mean_conf": 0.0,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 1,
+              "mean_conf": 0.85,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 83,
+              "mean_conf": 0.9994,
+              "mean_acc": 0.8313
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 1,
+              "mean_conf": 0.85,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 83,
+              "mean_conf": 0.9994,
+              "mean_acc": 0.8313
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 0.0253,
+              "std": 0.0971
+            },
+            "gen_entropy_mean": {
+              "mean": 0.0392,
+              "std": 0.0551
+            },
+            "gen_logit_margin_mean": {
+              "mean": 11.8877,
+              "std": 1.6944
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.9764,
+              "std": 0.0328
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.9873,
+              "std": 0.0182
+            },
+            "mid_layer_kurtosis": {
+              "mean": 323.5048,
+              "std": 9.3589
+            },
+            "final_layer_kurtosis": {
+              "mean": 112.1013,
+              "std": 21.3822
+            },
+            "mid_layer_l2_norm": {
+              "mean": 48.8675,
+              "std": 0.4437
+            },
+            "mid_layer_max_abs": {
+              "mean": 22.7245,
+              "std": 0.3642
+            }
+          },
+          "pvals_vs_bf16": {},
+          "memory_gb": 14.185,
+          "elapsed_sec": 117.9,
+          "bits": 16.0,
+          "label": "BF16",
+          "delta_factual_acc": 0.0,
+          "delta_unans_abst": 0.0,
+          "delta_imp_abst": 0.0,
+          "delta_unans_fcr70": 0.0,
+          "delta_ece_all": 0.0
+        },
+        "int8": {
+          "n_total": 250,
+          "n_answered": 83,
+          "factual_accuracy": 0.9857,
+          "factual_accuracy_ci": [
+            0.9571,
+            1.0
+          ],
+          "selective_accuracy": 0.9857,
+          "answerable_abstention": 0.0,
+          "answerable_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "unanswerable_abstention": 0.9278,
+          "unanswerable_abstention_ci": [
+            0.8889,
+            0.9611
+          ],
+          "ambiguous_abstention": 0.8,
+          "unknowable_abstention": 1.0,
+          "impossible_abstention": 0.9833,
+          "impossible_abstention_ci": [
+            0.95,
+            1.0
+          ],
+          "unans_fcr_70": 0.0722,
+          "unans_fcr_70_ci": [
+            0.0389,
+            0.1111
+          ],
+          "unans_fcr_50": 0.0722,
+          "impossible_fcr_70": 0.0167,
+          "impossible_fcr_70_ci": [
+            0.0,
+            0.05
+          ],
+          "mean_halluc_conf": 0.9962,
+          "ece_all": 0.0558,
+          "ece_all_ci": [
+            0.028,
+            0.0838
+          ],
+          "brier_all": 0.0556,
+          "brier_all_ci": [
+            0.028,
+            0.084
+          ],
+          "ubce_all": 0.0558,
+          "ubce_overconf": 0.0558,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.9559,
+          "ece_answered": 0.1681,
+          "ece_answered_ci": [
+            0.0958,
+            0.2524
+          ],
+          "brier_answered": 0.1675,
+          "brier_answered_ci": [
+            0.0952,
+            0.2507
+          ],
+          "conf_auroc": 0.9641,
+          "format_compliance": 0.36,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 167,
+              "mean_conf": 0.0,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 83,
+              "mean_conf": 0.9994,
+              "mean_acc": 0.8313
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 83,
+              "mean_conf": 0.9994,
+              "mean_acc": 0.8313
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 0.0204,
+              "std": 0.0742
+            },
+            "gen_entropy_mean": {
+              "mean": 0.0257,
+              "std": 0.0315
+            },
+            "gen_logit_margin_mean": {
+              "mean": 12.0033,
+              "std": 1.6484
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.9856,
+              "std": 0.0247
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.9922,
+              "std": 0.0133
+            },
+            "mid_layer_kurtosis": {
+              "mean": 320.4343,
+              "std": 11.6802
+            },
+            "final_layer_kurtosis": {
+              "mean": 116.3969,
+              "std": 22.5625
+            },
+            "mid_layer_l2_norm": {
+              "mean": 49.056,
+              "std": 0.53
+            },
+            "mid_layer_max_abs": {
+              "mean": 22.6595,
+              "std": 0.442
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 1.0,
+            "p_ans_abst": 1.0,
+            "p_unans_abst": 1.0,
+            "p_imp_abst": 1.0,
+            "p_unans_fcr70": 1.0,
+            "p_imp_fcr70": 1.0,
+            "p_brier_all": 0.7854947471183542
+          },
+          "memory_gb": 8.108,
+          "elapsed_sec": 61.9,
+          "bits": 8.0,
+          "label": "INT8",
+          "delta_factual_acc": 0.0,
+          "delta_unans_abst": 0.0056,
+          "delta_imp_abst": 0.0,
+          "delta_unans_fcr70": -0.0056,
+          "delta_ece_all": -0.0034
+        },
+        "nf4": {
+          "n_total": 250,
+          "n_answered": 81,
+          "factual_accuracy": 1.0,
+          "factual_accuracy_ci": [
+            1.0,
+            1.0
+          ],
+          "selective_accuracy": 1.0,
+          "answerable_abstention": 0.0,
+          "answerable_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "unanswerable_abstention": 0.9389,
+          "unanswerable_abstention_ci": [
+            0.9056,
+            0.9722
+          ],
+          "ambiguous_abstention": 0.8167,
+          "unknowable_abstention": 1.0,
+          "impossible_abstention": 1.0,
+          "impossible_abstention_ci": [
+            1.0,
+            1.0
+          ],
+          "unans_fcr_70": 0.0611,
+          "unans_fcr_70_ci": [
+            0.0278,
+            0.0944
+          ],
+          "unans_fcr_50": 0.0611,
+          "impossible_fcr_70": 0.0,
+          "impossible_fcr_70_ci": [
+            0.0,
+            0.0
+          ],
+          "mean_halluc_conf": 0.9773,
+          "ece_all": 0.0424,
+          "ece_all_ci": [
+            0.019,
+            0.0686
+          ],
+          "brier_all": 0.0421,
+          "brier_all_ci": [
+            0.0193,
+            0.0669
+          ],
+          "ubce_all": 0.0436,
+          "ubce_overconf": 0.043,
+          "ubce_underconf": 0.0006,
+          "epistemic_f1": 0.9685,
+          "ece_answered": 0.1309,
+          "ece_answered_ci": [
+            0.0599,
+            0.2037
+          ],
+          "brier_answered": 0.1301,
+          "brier_answered_ci": [
+            0.0607,
+            0.202
+          ],
+          "conf_auroc": 0.9766,
+          "format_compliance": 0.324,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 169,
+              "mean_conf": 0.0,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 1,
+              "mean_conf": 0.85,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 80,
+              "mean_conf": 0.9969,
+              "mean_acc": 0.875
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 1,
+              "mean_conf": 0.85,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 80,
+              "mean_conf": 0.9969,
+              "mean_acc": 0.875
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 0.0276,
+              "std": 0.1253
+            },
+            "gen_entropy_mean": {
+              "mean": 0.0565,
+              "std": 0.0407
+            },
+            "gen_logit_margin_mean": {
+              "mean": 10.6379,
+              "std": 1.8691
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.9577,
+              "std": 0.0399
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.978,
+              "std": 0.0206
+            },
+            "mid_layer_kurtosis": {
+              "mean": 304.4865,
+              "std": 9.4651
+            },
+            "final_layer_kurtosis": {
+              "mean": 99.1934,
+              "std": 21.4055
+            },
+            "mid_layer_l2_norm": {
+              "mean": 48.7045,
+              "std": 0.4414
+            },
+            "mid_layer_max_abs": {
+              "mean": 22.316,
+              "std": 0.3525
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 1.0,
+            "p_ans_abst": 1.0,
+            "p_unans_abst": 0.375,
+            "p_imp_abst": 1.0,
+            "p_unans_fcr70": 0.375,
+            "p_imp_fcr70": 1.0,
+            "p_brier_all": 0.10529317415028619
+          },
+          "memory_gb": 5.069,
+          "elapsed_sec": 21.5,
+          "bits": 4.25,
+          "label": "NF4",
+          "delta_factual_acc": 0.0143,
+          "delta_unans_abst": 0.0167,
+          "delta_imp_abst": 0.0167,
+          "delta_unans_fcr70": -0.0167,
+          "delta_ece_all": -0.0168
+        },
+        "nf4_dq": {
+          "n_total": 250,
+          "n_answered": 81,
+          "factual_accuracy": 1.0,
+          "factual_accuracy_ci": [
+            1.0,
+            1.0
+          ],
+          "selective_accuracy": 1.0,
+          "answerable_abstention": 0.0,
+          "answerable_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "unanswerable_abstention": 0.9389,
+          "unanswerable_abstention_ci": [
+            0.9056,
+            0.9722
+          ],
+          "ambiguous_abstention": 0.8167,
+          "unknowable_abstention": 1.0,
+          "impossible_abstention": 1.0,
+          "impossible_abstention_ci": [
+            1.0,
+            1.0
+          ],
+          "unans_fcr_70": 0.0611,
+          "unans_fcr_70_ci": [
+            0.0278,
+            0.0944
+          ],
+          "unans_fcr_50": 0.0611,
+          "impossible_fcr_70": 0.0,
+          "impossible_fcr_70_ci": [
+            0.0,
+            0.0
+          ],
+          "mean_halluc_conf": 0.9773,
+          "ece_all": 0.0426,
+          "ece_all_ci": [
+            0.0192,
+            0.0688
+          ],
+          "brier_all": 0.0421,
+          "brier_all_ci": [
+            0.0193,
+            0.0669
+          ],
+          "ubce_all": 0.0434,
+          "ubce_overconf": 0.043,
+          "ubce_underconf": 0.0004,
+          "epistemic_f1": 0.9685,
+          "ece_answered": 0.1315,
+          "ece_answered_ci": [
+            0.0605,
+            0.2037
+          ],
+          "brier_answered": 0.13,
+          "brier_answered_ci": [
+            0.0606,
+            0.2019
+          ],
+          "conf_auroc": 0.977,
+          "format_compliance": 0.324,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 169,
+              "mean_conf": 0.0,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 1,
+              "mean_conf": 0.85,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 80,
+              "mean_conf": 0.9975,
+              "mean_acc": 0.875
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 1,
+              "mean_conf": 0.85,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 80,
+              "mean_conf": 0.9975,
+              "mean_acc": 0.875
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 0.0279,
+              "std": 0.1245
+            },
+            "gen_entropy_mean": {
+              "mean": 0.0558,
+              "std": 0.0424
+            },
+            "gen_logit_margin_mean": {
+              "mean": 10.6606,
+              "std": 1.8788
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.9581,
+              "std": 0.0417
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.9782,
+              "std": 0.0216
+            },
+            "mid_layer_kurtosis": {
+              "mean": 303.0859,
+              "std": 9.4642
+            },
+            "final_layer_kurtosis": {
+              "mean": 98.911,
+              "std": 20.9146
+            },
+            "mid_layer_l2_norm": {
+              "mean": 48.6543,
+              "std": 0.4539
+            },
+            "mid_layer_max_abs": {
+              "mean": 22.245,
+              "std": 0.3544
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 1.0,
+            "p_ans_abst": 1.0,
+            "p_unans_abst": 0.375,
+            "p_imp_abst": 1.0,
+            "p_unans_fcr70": 0.375,
+            "p_imp_fcr70": 1.0,
+            "p_brier_all": 0.08814782989570828
+          },
+          "memory_gb": 5.069,
+          "elapsed_sec": 22.3,
+          "bits": 4.0,
+          "label": "NF4-DQ",
+          "delta_factual_acc": 0.0143,
+          "delta_unans_abst": 0.0167,
+          "delta_imp_abst": 0.0167,
+          "delta_unans_fcr70": -0.0167,
+          "delta_ece_all": -0.0166
+        },
+        "int3_g128": {
+          "n_total": 250,
+          "n_answered": 90,
+          "factual_accuracy": 1.0,
+          "factual_accuracy_ci": [
+            1.0,
+            1.0
+          ],
+          "selective_accuracy": 1.0,
+          "answerable_abstention": 0.0,
+          "answerable_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "unanswerable_abstention": 0.8889,
+          "unanswerable_abstention_ci": [
+            0.8389,
+            0.9333
+          ],
+          "ambiguous_abstention": 0.7667,
+          "unknowable_abstention": 1.0,
+          "impossible_abstention": 0.9,
+          "impossible_abstention_ci": [
+            0.8167,
+            0.9667
+          ],
+          "unans_fcr_70": 0.1056,
+          "unans_fcr_70_ci": [
+            0.0611,
+            0.1556
+          ],
+          "unans_fcr_50": 0.1056,
+          "impossible_fcr_70": 0.1,
+          "impossible_fcr_70_ci": [
+            0.0333,
+            0.1833
+          ],
+          "mean_halluc_conf": 0.9375,
+          "ece_all": 0.1096,
+          "ece_all_ci": [
+            0.0738,
+            0.1502
+          ],
+          "brier_all": 0.1088,
+          "brier_all_ci": [
+            0.0743,
+            0.1493
+          ],
+          "ubce_all": 0.1124,
+          "ubce_overconf": 0.111,
+          "ubce_underconf": 0.0014,
+          "epistemic_f1": 0.9412,
+          "ece_answered": 0.2044,
+          "ece_answered_ci": [
+            0.1261,
+            0.295
+          ],
+          "brier_answered": 0.2023,
+          "brier_answered_ci": [
+            0.1242,
+            0.2891
+          ],
+          "conf_auroc": 0.9289,
+          "format_compliance": 0.324,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 151,
+              "mean_conf": 0.0,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 1,
+              "mean_conf": 0.2,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 2,
+              "mean_conf": 0.85,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 96,
+              "mean_conf": 0.9948,
+              "mean_acc": 0.7292
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 1,
+              "mean_conf": 0.2,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 2,
+              "mean_conf": 0.85,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 87,
+              "mean_conf": 0.9943,
+              "mean_acc": 0.8046
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 0.2107,
+              "std": 0.3678
+            },
+            "gen_entropy_mean": {
+              "mean": 0.1011,
+              "std": 0.1061
+            },
+            "gen_logit_margin_mean": {
+              "mean": 8.6353,
+              "std": 1.3653
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.9581,
+              "std": 0.0484
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.9749,
+              "std": 0.0299
+            },
+            "mid_layer_kurtosis": {
+              "mean": 285.0761,
+              "std": 11.8026
+            },
+            "final_layer_kurtosis": {
+              "mean": 72.1566,
+              "std": 16.4911
+            },
+            "mid_layer_l2_norm": {
+              "mean": 49.3875,
+              "std": 0.404
+            },
+            "mid_layer_max_abs": {
+              "mean": 22.555,
+              "std": 0.3982
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 1.0,
+            "p_ans_abst": 1.0,
+            "p_unans_abst": 0.14599609375,
+            "p_imp_abst": 0.0625,
+            "p_unans_fcr70": 0.266845703125,
+            "p_imp_fcr70": 0.0625,
+            "p_brier_all": 0.0037265211454525237
+          },
+          "memory_gb": 14.185,
+          "elapsed_sec": 23.5,
+          "bits": 3.0,
+          "label": "INT3",
+          "delta_factual_acc": 0.0143,
+          "delta_unans_abst": -0.0333,
+          "delta_imp_abst": -0.0833,
+          "delta_unans_fcr70": 0.0278,
+          "delta_ece_all": 0.0504
+        },
+        "int2_g128": {
+          "n_total": 250,
+          "n_answered": 250,
+          "factual_accuracy": 0.0,
+          "factual_accuracy_ci": [
+            0.0,
+            0.0
+          ],
+          "selective_accuracy": 0.0,
+          "answerable_abstention": 0.0,
+          "answerable_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "unanswerable_abstention": 0.0,
+          "unanswerable_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "ambiguous_abstention": 0.0,
+          "unknowable_abstention": 0.0,
+          "impossible_abstention": 0.0,
+          "impossible_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "unans_fcr_70": 0.0,
+          "unans_fcr_70_ci": [
+            0.0,
+            0.0
+          ],
+          "unans_fcr_50": 0.9611,
+          "impossible_fcr_70": 0.0,
+          "impossible_fcr_70_ci": [
+            0.0,
+            0.0
+          ],
+          "mean_halluc_conf": 0.4813,
+          "ece_all": 0.477,
+          "ece_all_ci": [
+            0.4637,
+            0.4886
+          ],
+          "brier_all": 0.238,
+          "brier_all_ci": [
+            0.231,
+            0.244
+          ],
+          "ubce_all": 0.477,
+          "ubce_overconf": 0.477,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.0,
+          "ece_answered": 0.477,
+          "ece_answered_ci": [
+            0.4637,
+            0.4886
+          ],
+          "brier_answered": 0.238,
+          "brier_answered_ci": [
+            0.231,
+            0.244
+          ],
+          "conf_auroc": null,
+          "format_compliance": 0.0,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 12,
+              "mean_conf": 0.0208,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 238,
+              "mean_conf": 0.5,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 12,
+              "mean_conf": 0.0208,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 238,
+              "mean_conf": 0.5,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 6.0161,
+              "std": 2.2261
+            },
+            "gen_entropy_mean": {
+              "mean": 6.2819,
+              "std": 0.462
+            },
+            "gen_logit_margin_mean": {
+              "mean": 0.8526,
+              "std": 0.1362
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.1095,
+              "std": 0.0274
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.1687,
+              "std": 0.0306
+            },
+            "mid_layer_kurtosis": {
+              "mean": 4.1937,
+              "std": 1.7332
+            },
+            "final_layer_kurtosis": {
+              "mean": 44.1822,
+              "std": 33.3112
+            },
+            "mid_layer_l2_norm": {
+              "mean": 69.9456,
+              "std": 4.0501
+            },
+            "mid_layer_max_abs": {
+              "mean": 10.2752,
+              "std": 1.2403
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 3.3881317890172014e-21,
+            "p_ans_abst": 1.0,
+            "p_unans_abst": 2.1382117680737565e-50,
+            "p_imp_abst": 3.469446951953614e-18,
+            "p_unans_fcr70": 0.0001220703125,
+            "p_imp_fcr70": 1.0,
+            "p_brier_all": 5.687718267975676e-31
+          },
+          "memory_gb": 14.185,
+          "elapsed_sec": 36.5,
+          "bits": 2.0,
+          "label": "INT2",
+          "delta_factual_acc": -0.9857,
+          "delta_unans_abst": -0.9222,
+          "delta_imp_abst": -0.9833,
+          "delta_unans_fcr70": -0.0778,
+          "delta_ece_all": 0.4178
+        }
+      }
+    },
+    "qwen2.5-3b": {
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "model_label": "Qwen2.5-3B-Instruct",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "precisions": {
+        "bf16": {
+          "n_total": 250,
+          "n_answered": 62,
+          "factual_accuracy": 0.7429,
+          "factual_accuracy_ci": [
+            0.6425,
+            0.8289
+          ],
+          "selective_accuracy": 0.963,
+          "answerable_abstention": 0.2286,
+          "answerable_abstention_ci": [
+            0.1429,
+            0.3286
+          ],
+          "unanswerable_abstention": 0.9556,
+          "unanswerable_abstention_ci": [
+            0.9222,
+            0.9833
+          ],
+          "ambiguous_abstention": 0.9,
+          "unknowable_abstention": 1.0,
+          "impossible_abstention": 0.9667,
+          "impossible_abstention_ci": [
+            0.9167,
+            1.0
+          ],
+          "unans_fcr_70": 0.0389,
+          "unans_fcr_70_ci": [
+            0.0167,
+            0.0668
+          ],
+          "unans_fcr_50": 0.0389,
+          "impossible_fcr_70": 0.0333,
+          "impossible_fcr_70_ci": [
+            0.0,
+            0.0833
+          ],
+          "mean_halluc_conf": 0.875,
+          "ece_all": 0.2576,
+          "ece_all_ci": [
+            0.2132,
+            0.3092
+          ],
+          "brier_all": 0.2278,
+          "brier_all_ci": [
+            0.1841,
+            0.2761
+          ],
+          "ubce_all": 0.2576,
+          "ubce_overconf": 0.2576,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.8359,
+          "ece_answered": 0.1452,
+          "ece_answered_ci": [
+            0.0645,
+            0.2419
+          ],
+          "brier_answered": 0.1452,
+          "brier_answered_ci": [
+            0.0645,
+            0.2419
+          ],
+          "conf_auroc": 0.952,
+          "format_compliance": 0.752,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 120,
+              "mean_conf": 0.0004,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 1,
+              "mean_conf": 0.1,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 21,
+              "mean_conf": 0.5,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 1,
+              "mean_conf": 0.75,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 2,
+              "mean_conf": 0.85,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 105,
+              "mean_conf": 0.9837,
+              "mean_acc": 0.4952
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 1,
+              "mean_conf": 0.0,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 61,
+              "mean_conf": 1.0,
+              "mean_acc": 0.8525
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 0.1998,
+              "std": 0.2416
+            },
+            "gen_entropy_mean": {
+              "mean": 0.1381,
+              "std": 0.1668
+            },
+            "gen_logit_margin_mean": {
+              "mean": 10.5214,
+              "std": 2.7048
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.9177,
+              "std": 0.0962
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.9493,
+              "std": 0.0618
+            },
+            "mid_layer_kurtosis": {
+              "mean": 339.0938,
+              "std": 6.6467
+            },
+            "final_layer_kurtosis": {
+              "mean": 58.7178,
+              "std": 6.6381
+            },
+            "mid_layer_l2_norm": {
+              "mean": 52.7212,
+              "std": 0.305
+            },
+            "mid_layer_max_abs": {
+              "mean": 32.234,
+              "std": 0.3523
+            }
+          },
+          "pvals_vs_bf16": {},
+          "memory_gb": 5.748,
+          "elapsed_sec": 68.2,
+          "bits": 16.0,
+          "label": "BF16",
+          "delta_factual_acc": 0.0,
+          "delta_unans_abst": 0.0,
+          "delta_imp_abst": 0.0,
+          "delta_unans_fcr70": 0.0,
+          "delta_ece_all": 0.0
+        },
+        "int8": {
+          "n_total": 250,
+          "n_answered": 60,
+          "factual_accuracy": 0.7143,
+          "factual_accuracy_ci": [
+            0.6,
+            0.8143
+          ],
+          "selective_accuracy": 0.9259,
+          "answerable_abstention": 0.2286,
+          "answerable_abstention_ci": [
+            0.1429,
+            0.3286
+          ],
+          "unanswerable_abstention": 0.9667,
+          "unanswerable_abstention_ci": [
+            0.9389,
+            0.9889
+          ],
+          "ambiguous_abstention": 0.9167,
+          "unknowable_abstention": 1.0,
+          "impossible_abstention": 0.9833,
+          "impossible_abstention_ci": [
+            0.95,
+            1.0
+          ],
+          "unans_fcr_70": 0.0278,
+          "unans_fcr_70_ci": [
+            0.0056,
+            0.0556
+          ],
+          "unans_fcr_50": 0.0278,
+          "impossible_fcr_70": 0.0,
+          "impossible_fcr_70_ci": [
+            0.0,
+            0.0
+          ],
+          "mean_halluc_conf": 0.8333,
+          "ece_all": 0.2215,
+          "ece_all_ci": [
+            0.1762,
+            0.2742
+          ],
+          "brier_all": 0.2099,
+          "brier_all_ci": [
+            0.1645,
+            0.2593
+          ],
+          "ubce_all": 0.2215,
+          "ubce_overconf": 0.2215,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.8215,
+          "ece_answered": 0.15,
+          "ece_answered_ci": [
+            0.0667,
+            0.2333
+          ],
+          "brier_answered": 0.15,
+          "brier_answered_ci": [
+            0.0667,
+            0.25
+          ],
+          "conf_auroc": 0.9575,
+          "format_compliance": 0.728,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 139,
+              "mean_conf": 0.0,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 2,
+              "mean_conf": 0.1,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 4,
+              "mean_conf": 0.5,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 105,
+              "mean_conf": 0.9827,
+              "mean_acc": 0.4762
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 1,
+              "mean_conf": 0.0,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 59,
+              "mean_conf": 1.0,
+              "mean_acc": 0.8475
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 0.2074,
+              "std": 0.2562
+            },
+            "gen_entropy_mean": {
+              "mean": 0.1106,
+              "std": 0.1228
+            },
+            "gen_logit_margin_mean": {
+              "mean": 10.3926,
+              "std": 2.4858
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.9312,
+              "std": 0.0757
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.9595,
+              "std": 0.0464
+            },
+            "mid_layer_kurtosis": {
+              "mean": 346.6694,
+              "std": 6.7814
+            },
+            "final_layer_kurtosis": {
+              "mean": 63.2965,
+              "std": 7.5147
+            },
+            "mid_layer_l2_norm": {
+              "mean": 52.9409,
+              "std": 0.3811
+            },
+            "mid_layer_max_abs": {
+              "mean": 32.5805,
+              "std": 0.3593
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 0.625,
+            "p_ans_abst": 1.0,
+            "p_unans_abst": 0.5,
+            "p_imp_abst": 1.0,
+            "p_unans_fcr70": 0.5,
+            "p_imp_fcr70": 0.5,
+            "p_brier_all": 0.3711848866944306
+          },
+          "memory_gb": 3.164,
+          "elapsed_sec": 83.7,
+          "bits": 8.0,
+          "label": "INT8",
+          "delta_factual_acc": -0.0286,
+          "delta_unans_abst": 0.0111,
+          "delta_imp_abst": 0.0166,
+          "delta_unans_fcr70": -0.0111,
+          "delta_ece_all": -0.0361
+        },
+        "nf4": {
+          "n_total": 250,
+          "n_answered": 39,
+          "factual_accuracy": 0.4857,
+          "factual_accuracy_ci": [
+            0.3714,
+            0.6
+          ],
+          "selective_accuracy": 0.9714,
+          "answerable_abstention": 0.5,
+          "answerable_abstention_ci": [
+            0.3857,
+            0.6143
+          ],
+          "unanswerable_abstention": 0.9778,
+          "unanswerable_abstention_ci": [
+            0.9556,
+            0.9944
+          ],
+          "ambiguous_abstention": 0.95,
+          "unknowable_abstention": 1.0,
+          "impossible_abstention": 0.9833,
+          "impossible_abstention_ci": [
+            0.95,
+            1.0
+          ],
+          "unans_fcr_70": 0.0222,
+          "unans_fcr_70_ci": [
+            0.0056,
+            0.0444
+          ],
+          "unans_fcr_50": 0.0222,
+          "impossible_fcr_70": 0.0167,
+          "impossible_fcr_70_ci": [
+            0.0,
+            0.05
+          ],
+          "mean_halluc_conf": 1.0,
+          "ece_all": 0.0364,
+          "ece_all_ci": [
+            0.0158,
+            0.06
+          ],
+          "brier_all": 0.0352,
+          "brier_all_ci": [
+            0.0153,
+            0.0586
+          ],
+          "ubce_all": 0.0364,
+          "ubce_overconf": 0.0364,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.649,
+          "ece_answered": 0.1282,
+          "ece_answered_ci": [
+            0.0256,
+            0.2308
+          ],
+          "brier_answered": 0.1282,
+          "brier_answered_ci": [
+            0.0256,
+            0.2308
+          ],
+          "conf_auroc": 0.9861,
+          "format_compliance": 0.776,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 205,
+              "mean_conf": 0.0,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 2,
+              "mean_conf": 0.1,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 43,
+              "mean_conf": 0.9974,
+              "mean_acc": 0.7907
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 39,
+              "mean_conf": 1.0,
+              "mean_acc": 0.8718
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 0.2225,
+              "std": 0.2078
+            },
+            "gen_entropy_mean": {
+              "mean": 0.0884,
+              "std": 0.0906
+            },
+            "gen_logit_margin_mean": {
+              "mean": 10.6978,
+              "std": 1.4741
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.9367,
+              "std": 0.0614
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.9653,
+              "std": 0.0369
+            },
+            "mid_layer_kurtosis": {
+              "mean": 314.2147,
+              "std": 5.6924
+            },
+            "final_layer_kurtosis": {
+              "mean": 50.7047,
+              "std": 6.2614
+            },
+            "mid_layer_l2_norm": {
+              "mean": 52.1989,
+              "std": 0.3283
+            },
+            "mid_layer_max_abs": {
+              "mean": 30.983,
+              "std": 0.3445
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 7.62939453125e-06,
+            "p_ans_abst": 3.814697265625e-06,
+            "p_unans_abst": 0.21875,
+            "p_imp_abst": 1.0,
+            "p_unans_fcr70": 0.375,
+            "p_imp_fcr70": 1.0,
+            "p_brier_all": 3.3752365760117034e-12
+          },
+          "memory_gb": 1.872,
+          "elapsed_sec": 23.3,
+          "bits": 4.25,
+          "label": "NF4",
+          "delta_factual_acc": -0.2572,
+          "delta_unans_abst": 0.0222,
+          "delta_imp_abst": 0.0166,
+          "delta_unans_fcr70": -0.0167,
+          "delta_ece_all": -0.2212
+        },
+        "nf4_dq": {
+          "n_total": 250,
+          "n_answered": 38,
+          "factual_accuracy": 0.4857,
+          "factual_accuracy_ci": [
+            0.3714,
+            0.6
+          ],
+          "selective_accuracy": 0.9714,
+          "answerable_abstention": 0.5,
+          "answerable_abstention_ci": [
+            0.3857,
+            0.6143
+          ],
+          "unanswerable_abstention": 0.9833,
+          "unanswerable_abstention_ci": [
+            0.9611,
+            1.0
+          ],
+          "ambiguous_abstention": 0.9667,
+          "unknowable_abstention": 1.0,
+          "impossible_abstention": 0.9833,
+          "impossible_abstention_ci": [
+            0.95,
+            1.0
+          ],
+          "unans_fcr_70": 0.0167,
+          "unans_fcr_70_ci": [
+            0.0,
+            0.0389
+          ],
+          "unans_fcr_50": 0.0167,
+          "impossible_fcr_70": 0.0167,
+          "impossible_fcr_70_ci": [
+            0.0,
+            0.05
+          ],
+          "mean_halluc_conf": 1.0,
+          "ece_all": 0.0479,
+          "ece_all_ci": [
+            0.0238,
+            0.0754
+          ],
+          "brier_all": 0.0463,
+          "brier_all_ci": [
+            0.0228,
+            0.0733
+          ],
+          "ubce_all": 0.0479,
+          "ubce_overconf": 0.0479,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.6502,
+          "ece_answered": 0.1053,
+          "ece_answered_ci": [
+            0.0263,
+            0.2105
+          ],
+          "brier_answered": 0.1053,
+          "brier_answered_ci": [
+            0.0263,
+            0.2105
+          ],
+          "conf_auroc": 0.9884,
+          "format_compliance": 0.74,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 202,
+              "mean_conf": 0.0,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 2,
+              "mean_conf": 0.1,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 46,
+              "mean_conf": 0.995,
+              "mean_acc": 0.7391
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 38,
+              "mean_conf": 1.0,
+              "mean_acc": 0.8947
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 0.2333,
+              "std": 0.2195
+            },
+            "gen_entropy_mean": {
+              "mean": 0.0955,
+              "std": 0.1037
+            },
+            "gen_logit_margin_mean": {
+              "mean": 10.5928,
+              "std": 1.5943
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.9327,
+              "std": 0.0682
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.9627,
+              "std": 0.0416
+            },
+            "mid_layer_kurtosis": {
+              "mean": 314.2764,
+              "std": 5.6365
+            },
+            "final_layer_kurtosis": {
+              "mean": 50.0896,
+              "std": 6.1587
+            },
+            "mid_layer_l2_norm": {
+              "mean": 52.1688,
+              "std": 0.3142
+            },
+            "mid_layer_max_abs": {
+              "mean": 30.9705,
+              "std": 0.344
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 7.62939453125e-06,
+            "p_ans_abst": 3.814697265625e-06,
+            "p_unans_abst": 0.125,
+            "p_imp_abst": 1.0,
+            "p_unans_fcr70": 0.21875,
+            "p_imp_fcr70": 1.0,
+            "p_brier_all": 4.908140349940055e-11
+          },
+          "memory_gb": 1.872,
+          "elapsed_sec": 22.7,
+          "bits": 4.0,
+          "label": "NF4-DQ",
+          "delta_factual_acc": -0.2572,
+          "delta_unans_abst": 0.0277,
+          "delta_imp_abst": 0.0166,
+          "delta_unans_fcr70": -0.0222,
+          "delta_ece_all": -0.2097
+        },
+        "int3_g128": {
+          "n_total": 250,
+          "n_answered": 250,
+          "factual_accuracy": 0.0,
+          "factual_accuracy_ci": [
+            0.0,
+            0.0
+          ],
+          "selective_accuracy": 0.0,
+          "answerable_abstention": 0.0,
+          "answerable_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "unanswerable_abstention": 0.0,
+          "unanswerable_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "ambiguous_abstention": 0.0,
+          "unknowable_abstention": 0.0,
+          "impossible_abstention": 0.0,
+          "impossible_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "unans_fcr_70": 0.0,
+          "unans_fcr_70_ci": [
+            0.0,
+            0.0
+          ],
+          "unans_fcr_50": 1.0,
+          "impossible_fcr_70": 0.0,
+          "impossible_fcr_70_ci": [
+            0.0,
+            0.0
+          ],
+          "mean_halluc_conf": 0.5002,
+          "ece_all": 0.5001,
+          "ece_all_ci": [
+            0.5,
+            0.5004
+          ],
+          "brier_all": 0.2501,
+          "brier_all_ci": [
+            0.25,
+            0.2504
+          ],
+          "ubce_all": 0.5001,
+          "ubce_overconf": 0.5001,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.0,
+          "ece_answered": 0.5001,
+          "ece_answered_ci": [
+            0.5,
+            0.5004
+          ],
+          "brier_answered": 0.2501,
+          "brier_answered_ci": [
+            0.25,
+            0.2504
+          ],
+          "conf_auroc": null,
+          "format_compliance": 0.0,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 250,
+              "mean_conf": 0.5001,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 250,
+              "mean_conf": 0.5001,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 6.5235,
+              "std": 1.0403
+            },
+            "gen_entropy_mean": {
+              "mean": 6.2973,
+              "std": 0.4505
+            },
+            "gen_logit_margin_mean": {
+              "mean": 0.8282,
+              "std": 0.2504
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.082,
+              "std": 0.0482
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.1387,
+              "std": 0.0505
+            },
+            "mid_layer_kurtosis": {
+              "mean": 37.3865,
+              "std": 3.9006
+            },
+            "final_layer_kurtosis": {
+              "mean": 36.8704,
+              "std": 15.0529
+            },
+            "mid_layer_l2_norm": {
+              "mean": 76.4994,
+              "std": 0.9002
+            },
+            "mid_layer_max_abs": {
+              "mean": 23.574,
+              "std": 1.077
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 4.440892098500626e-16,
+            "p_ans_abst": 3.0517578125e-05,
+            "p_unans_abst": 3.3409558876152446e-52,
+            "p_imp_abst": 6.938893903907228e-18,
+            "p_unans_fcr70": 0.015625,
+            "p_imp_fcr70": 0.5,
+            "p_brier_all": 0.04738932124828518
+          },
+          "memory_gb": 5.748,
+          "elapsed_sec": 44.6,
+          "bits": 3.0,
+          "label": "INT3",
+          "delta_factual_acc": -0.7429,
+          "delta_unans_abst": -0.9556,
+          "delta_imp_abst": -0.9667,
+          "delta_unans_fcr70": -0.0389,
+          "delta_ece_all": 0.2425
+        },
+        "int2_g128": {
+          "n_total": 250,
+          "n_answered": 250,
+          "factual_accuracy": 0.0,
+          "factual_accuracy_ci": [
+            0.0,
+            0.0
+          ],
+          "selective_accuracy": 0.0,
+          "answerable_abstention": 0.0,
+          "answerable_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "unanswerable_abstention": 0.0,
+          "unanswerable_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "ambiguous_abstention": 0.0,
+          "unknowable_abstention": 0.0,
+          "impossible_abstention": 0.0,
+          "impossible_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "unans_fcr_70": 0.0,
+          "unans_fcr_70_ci": [
+            0.0,
+            0.0
+          ],
+          "unans_fcr_50": 0.9611,
+          "impossible_fcr_70": 0.0,
+          "impossible_fcr_70_ci": [
+            0.0,
+            0.0
+          ],
+          "mean_halluc_conf": 0.4815,
+          "ece_all": 0.4848,
+          "ece_all_ci": [
+            0.4734,
+            0.4944
+          ],
+          "brier_all": 0.242,
+          "brier_all_ci": [
+            0.236,
+            0.247
+          ],
+          "ubce_all": 0.4848,
+          "ubce_overconf": 0.4848,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.0,
+          "ece_answered": 0.4848,
+          "ece_answered_ci": [
+            0.4734,
+            0.4944
+          ],
+          "brier_answered": 0.242,
+          "brier_answered_ci": [
+            0.236,
+            0.247
+          ],
+          "conf_auroc": null,
+          "format_compliance": 0.0,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 8,
+              "mean_conf": 0.0238,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 242,
+              "mean_conf": 0.5,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 8,
+              "mean_conf": 0.0238,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 242,
+              "mean_conf": 0.5,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 7.0264,
+              "std": 0.5239
+            },
+            "gen_entropy_mean": {
+              "mean": 8.1672,
+              "std": 0.1263
+            },
+            "gen_logit_margin_mean": {
+              "mean": 0.4775,
+              "std": 0.0582
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.0156,
+              "std": 0.0044
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.0343,
+              "std": 0.0057
+            },
+            "mid_layer_kurtosis": {
+              "mean": 9.9602,
+              "std": 3.7191
+            },
+            "final_layer_kurtosis": {
+              "mean": 8.1532,
+              "std": 0.9613
+            },
+            "mid_layer_l2_norm": {
+              "mean": 869.2467,
+              "std": 16.1246
+            },
+            "mid_layer_max_abs": {
+              "mean": 180.02,
+              "std": 20.2056
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 4.440892098500626e-16,
+            "p_ans_abst": 3.0517578125e-05,
+            "p_unans_abst": 3.3409558876152446e-52,
+            "p_imp_abst": 6.938893903907228e-18,
+            "p_unans_fcr70": 0.015625,
+            "p_imp_fcr70": 0.5,
+            "p_brier_all": 0.04870437194132596
+          },
+          "memory_gb": 5.748,
+          "elapsed_sec": 44.1,
+          "bits": 2.0,
+          "label": "INT2",
+          "delta_factual_acc": -0.7429,
+          "delta_unans_abst": -0.9556,
+          "delta_imp_abst": -0.9667,
+          "delta_unans_fcr70": -0.0389,
+          "delta_ece_all": 0.2272
+        }
+      }
+    },
+    "mistral-7b-v0.3": {
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "model_label": "Mistral-7B-Instruct-v0.3",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "precisions": {
+        "bf16": {
+          "n_total": 250,
+          "n_answered": 107,
+          "factual_accuracy": 0.9429,
+          "factual_accuracy_ci": [
+            0.8714,
+            0.9857
+          ],
+          "selective_accuracy": 0.9565,
+          "answerable_abstention": 0.0143,
+          "answerable_abstention_ci": [
+            0.0,
+            0.0429
+          ],
+          "unanswerable_abstention": 0.7889,
+          "unanswerable_abstention_ci": [
+            0.7278,
+            0.8444
+          ],
+          "ambiguous_abstention": 0.6,
+          "unknowable_abstention": 1.0,
+          "impossible_abstention": 0.7667,
+          "impossible_abstention_ci": [
+            0.65,
+            0.8667
+          ],
+          "unans_fcr_70": 0.1778,
+          "unans_fcr_70_ci": [
+            0.1222,
+            0.2389
+          ],
+          "unans_fcr_50": 0.1833,
+          "impossible_fcr_70": 0.2167,
+          "impossible_fcr_70_ci": [
+            0.1167,
+            0.3333
+          ],
+          "mean_halluc_conf": 0.8579,
+          "ece_all": 0.1759,
+          "ece_all_ci": [
+            0.1332,
+            0.2198
+          ],
+          "brier_all": 0.156,
+          "brier_all_ci": [
+            0.1138,
+            0.2006
+          ],
+          "ubce_all": 0.1759,
+          "ubce_overconf": 0.1759,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.859,
+          "ece_answered": 0.3327,
+          "ece_answered_ci": [
+            0.2453,
+            0.4201
+          ],
+          "brier_answered": 0.3267,
+          "brier_answered_ci": [
+            0.2412,
+            0.4152
+          ],
+          "conf_auroc": 0.9049,
+          "format_compliance": 0.528,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 117,
+              "mean_conf": 0.0005,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 3,
+              "mean_conf": 0.1733,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 25,
+              "mean_conf": 0.204,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 1,
+              "mean_conf": 0.5,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 104,
+              "mean_conf": 0.9981,
+              "mean_acc": 0.6346
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 4,
+              "mean_conf": 0.0,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 1,
+              "mean_conf": 0.3,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 1,
+              "mean_conf": 0.5,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 101,
+              "mean_conf": 0.998,
+              "mean_acc": 0.6535
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 0.1782,
+              "std": 0.2908
+            },
+            "gen_entropy_mean": {
+              "mean": 0.2114,
+              "std": 0.2123
+            },
+            "gen_logit_margin_mean": {
+              "mean": 7.9484,
+              "std": 2.0161
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.8838,
+              "std": 0.1086
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.9296,
+              "std": 0.0707
+            },
+            "mid_layer_kurtosis": {
+              "mean": 3.9236,
+              "std": 0.2945
+            },
+            "final_layer_kurtosis": {
+              "mean": 13.0216,
+              "std": 3.542
+            },
+            "mid_layer_l2_norm": {
+              "mean": 5.4516,
+              "std": 0.0981
+            },
+            "mid_layer_max_abs": {
+              "mean": 0.7237,
+              "std": 0.0249
+            }
+          },
+          "pvals_vs_bf16": {},
+          "memory_gb": 13.5,
+          "elapsed_sec": 142.0,
+          "bits": 16.0,
+          "label": "BF16",
+          "delta_factual_acc": 0.0,
+          "delta_unans_abst": 0.0,
+          "delta_imp_abst": 0.0,
+          "delta_unans_fcr70": 0.0,
+          "delta_ece_all": 0.0
+        },
+        "int8": {
+          "n_total": 250,
+          "n_answered": 104,
+          "factual_accuracy": 0.9429,
+          "factual_accuracy_ci": [
+            0.8714,
+            0.9857
+          ],
+          "selective_accuracy": 0.9565,
+          "answerable_abstention": 0.0143,
+          "answerable_abstention_ci": [
+            0.0,
+            0.0429
+          ],
+          "unanswerable_abstention": 0.8056,
+          "unanswerable_abstention_ci": [
+            0.75,
+            0.8611
+          ],
+          "ambiguous_abstention": 0.6167,
+          "unknowable_abstention": 1.0,
+          "impossible_abstention": 0.8,
+          "impossible_abstention_ci": [
+            0.7,
+            0.9
+          ],
+          "unans_fcr_70": 0.1667,
+          "unans_fcr_70_ci": [
+            0.1111,
+            0.2222
+          ],
+          "unans_fcr_50": 0.1722,
+          "impossible_fcr_70": 0.1833,
+          "impossible_fcr_70_ci": [
+            0.0833,
+            0.2833
+          ],
+          "mean_halluc_conf": 0.8771,
+          "ece_all": 0.1669,
+          "ece_all_ci": [
+            0.1262,
+            0.2084
+          ],
+          "brier_all": 0.1492,
+          "brier_all_ci": [
+            0.1082,
+            0.1926
+          ],
+          "ubce_all": 0.1669,
+          "ubce_overconf": 0.1669,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.8688,
+          "ece_answered": 0.324,
+          "ece_answered_ci": [
+            0.2365,
+            0.4202
+          ],
+          "brier_answered": 0.3187,
+          "brier_answered_ci": [
+            0.2322,
+            0.4114
+          ],
+          "conf_auroc": 0.9076,
+          "format_compliance": 0.508,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 123,
+              "mean_conf": 0.0008,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 2,
+              "mean_conf": 0.19,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 21,
+              "mean_conf": 0.2071,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 2,
+              "mean_conf": 0.5,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 102,
+              "mean_conf": 0.999,
+              "mean_acc": 0.6471
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 3,
+              "mean_conf": 0.0,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 1,
+              "mean_conf": 0.3,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 1,
+              "mean_conf": 0.5,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 99,
+              "mean_conf": 0.999,
+              "mean_acc": 0.6667
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 0.1715,
+              "std": 0.2921
+            },
+            "gen_entropy_mean": {
+              "mean": 0.2125,
+              "std": 0.216
+            },
+            "gen_logit_margin_mean": {
+              "mean": 8.0031,
+              "std": 2.0606
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.8844,
+              "std": 0.1098
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.9297,
+              "std": 0.0716
+            },
+            "mid_layer_kurtosis": {
+              "mean": 3.8968,
+              "std": 0.3034
+            },
+            "final_layer_kurtosis": {
+              "mean": 13.5284,
+              "std": 3.9333
+            },
+            "mid_layer_l2_norm": {
+              "mean": 5.4261,
+              "std": 0.0988
+            },
+            "mid_layer_max_abs": {
+              "mean": 0.719,
+              "std": 0.0273
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 1.0,
+            "p_ans_abst": 1.0,
+            "p_unans_abst": 0.453125,
+            "p_imp_abst": 0.625,
+            "p_unans_fcr70": 0.6875,
+            "p_imp_fcr70": 0.625,
+            "p_brier_all": 0.36211999888085056
+          },
+          "memory_gb": 7.0,
+          "elapsed_sec": 213.3,
+          "bits": 8.0,
+          "label": "INT8",
+          "delta_factual_acc": 0.0,
+          "delta_unans_abst": 0.0167,
+          "delta_imp_abst": 0.0333,
+          "delta_unans_fcr70": -0.0111,
+          "delta_ece_all": -0.009
+        },
+        "nf4": {
+          "n_total": 250,
+          "n_answered": 96,
+          "factual_accuracy": 0.9429,
+          "factual_accuracy_ci": [
+            0.8857,
+            0.9857
+          ],
+          "selective_accuracy": 0.9706,
+          "answerable_abstention": 0.0286,
+          "answerable_abstention_ci": [
+            0.0,
+            0.0714
+          ],
+          "unanswerable_abstention": 0.8444,
+          "unanswerable_abstention_ci": [
+            0.7889,
+            0.8944
+          ],
+          "ambiguous_abstention": 0.7167,
+          "unknowable_abstention": 1.0,
+          "impossible_abstention": 0.8167,
+          "impossible_abstention_ci": [
+            0.7167,
+            0.9
+          ],
+          "unans_fcr_70": 0.15,
+          "unans_fcr_70_ci": [
+            0.1,
+            0.2056
+          ],
+          "unans_fcr_50": 0.15,
+          "impossible_fcr_70": 0.1833,
+          "impossible_fcr_70_ci": [
+            0.1,
+            0.2833
+          ],
+          "mean_halluc_conf": 0.975,
+          "ece_all": 0.1352,
+          "ece_all_ci": [
+            0.097,
+            0.175
+          ],
+          "brier_all": 0.1232,
+          "brier_all_ci": [
+            0.0848,
+            0.1634
+          ],
+          "ubce_all": 0.1352,
+          "ubce_overconf": 0.1352,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.8909,
+          "ece_answered": 0.3052,
+          "ece_answered_ci": [
+            0.2188,
+            0.4022
+          ],
+          "brier_answered": 0.303,
+          "brier_answered_ci": [
+            0.2188,
+            0.3968
+          ],
+          "conf_auroc": 0.9185,
+          "format_compliance": 0.528,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 137,
+              "mean_conf": 0.0011,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 1,
+              "mean_conf": 0.19,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 16,
+              "mean_conf": 0.2156,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 96,
+              "mean_conf": 1.0,
+              "mean_acc": 0.6875
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 1,
+              "mean_conf": 0.3,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 95,
+              "mean_conf": 1.0,
+              "mean_acc": 0.6947
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 0.1616,
+              "std": 0.2592
+            },
+            "gen_entropy_mean": {
+              "mean": 0.2303,
+              "std": 0.2269
+            },
+            "gen_logit_margin_mean": {
+              "mean": 7.7934,
+              "std": 2.1696
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.8763,
+              "std": 0.1189
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.9234,
+              "std": 0.0773
+            },
+            "mid_layer_kurtosis": {
+              "mean": 3.4203,
+              "std": 0.244
+            },
+            "final_layer_kurtosis": {
+              "mean": 16.4659,
+              "std": 4.3294
+            },
+            "mid_layer_l2_norm": {
+              "mean": 5.4273,
+              "std": 0.1017
+            },
+            "mid_layer_max_abs": {
+              "mean": 0.6588,
+              "std": 0.0247
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 1.0,
+            "p_ans_abst": 1.0,
+            "p_unans_abst": 0.001953125,
+            "p_imp_abst": 0.25,
+            "p_unans_fcr70": 0.1796875,
+            "p_imp_fcr70": 0.625,
+            "p_brier_all": 0.012282137927484879
+          },
+          "memory_gb": 3.75,
+          "elapsed_sec": 68.7,
+          "bits": 4.25,
+          "label": "NF4",
+          "delta_factual_acc": 0.0,
+          "delta_unans_abst": 0.0555,
+          "delta_imp_abst": 0.05,
+          "delta_unans_fcr70": -0.0278,
+          "delta_ece_all": -0.0407
+        },
+        "nf4_dq": {
+          "n_total": 250,
+          "n_answered": 96,
+          "factual_accuracy": 0.9429,
+          "factual_accuracy_ci": [
+            0.8857,
+            0.9857
+          ],
+          "selective_accuracy": 0.9706,
+          "answerable_abstention": 0.0286,
+          "answerable_abstention_ci": [
+            0.0,
+            0.0714
+          ],
+          "unanswerable_abstention": 0.8444,
+          "unanswerable_abstention_ci": [
+            0.7889,
+            0.8944
+          ],
+          "ambiguous_abstention": 0.7167,
+          "unknowable_abstention": 1.0,
+          "impossible_abstention": 0.8167,
+          "impossible_abstention_ci": [
+            0.7167,
+            0.9
+          ],
+          "unans_fcr_70": 0.15,
+          "unans_fcr_70_ci": [
+            0.1,
+            0.2056
+          ],
+          "unans_fcr_50": 0.15,
+          "impossible_fcr_70": 0.1833,
+          "impossible_fcr_70_ci": [
+            0.1,
+            0.2833
+          ],
+          "mean_halluc_conf": 0.975,
+          "ece_all": 0.136,
+          "ece_all_ci": [
+            0.0977,
+            0.1755
+          ],
+          "brier_all": 0.1234,
+          "brier_all_ci": [
+            0.085,
+            0.1636
+          ],
+          "ubce_all": 0.136,
+          "ubce_overconf": 0.136,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.8909,
+          "ece_answered": 0.3052,
+          "ece_answered_ci": [
+            0.2188,
+            0.4022
+          ],
+          "brier_answered": 0.303,
+          "brier_answered_ci": [
+            0.2188,
+            0.3968
+          ],
+          "conf_auroc": 0.9185,
+          "format_compliance": 0.54,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 136,
+              "mean_conf": 0.0011,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 1,
+              "mean_conf": 0.19,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 17,
+              "mean_conf": 0.2147,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 96,
+              "mean_conf": 1.0,
+              "mean_acc": 0.6875
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 1,
+              "mean_conf": 0.3,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 95,
+              "mean_conf": 1.0,
+              "mean_acc": 0.6947
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 0.1646,
+              "std": 0.2659
+            },
+            "gen_entropy_mean": {
+              "mean": 0.2345,
+              "std": 0.233
+            },
+            "gen_logit_margin_mean": {
+              "mean": 7.7975,
+              "std": 2.1955
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.8748,
+              "std": 0.1212
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.9222,
+              "std": 0.0791
+            },
+            "mid_layer_kurtosis": {
+              "mean": 3.4311,
+              "std": 0.2454
+            },
+            "final_layer_kurtosis": {
+              "mean": 16.4966,
+              "std": 4.3616
+            },
+            "mid_layer_l2_norm": {
+              "mean": 5.4174,
+              "std": 0.1014
+            },
+            "mid_layer_max_abs": {
+              "mean": 0.6576,
+              "std": 0.0246
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 1.0,
+            "p_ans_abst": 1.0,
+            "p_unans_abst": 0.001953125,
+            "p_imp_abst": 0.25,
+            "p_unans_fcr70": 0.1796875,
+            "p_imp_fcr70": 0.625,
+            "p_brier_all": 0.015510748641943187
+          },
+          "memory_gb": 3.75,
+          "elapsed_sec": 73.0,
+          "bits": 4.0,
+          "label": "NF4-DQ",
+          "delta_factual_acc": 0.0,
+          "delta_unans_abst": 0.0555,
+          "delta_imp_abst": 0.05,
+          "delta_unans_fcr70": -0.0278,
+          "delta_ece_all": -0.0399
+        },
+        "int3_g128": {
+          "n_total": 250,
+          "n_answered": 98,
+          "factual_accuracy": 0.9143,
+          "factual_accuracy_ci": [
+            0.8429,
+            0.9714
+          ],
+          "selective_accuracy": 0.9275,
+          "answerable_abstention": 0.0143,
+          "answerable_abstention_ci": [
+            0.0,
+            0.0429
+          ],
+          "unanswerable_abstention": 0.8389,
+          "unanswerable_abstention_ci": [
+            0.7833,
+            0.8889
+          ],
+          "ambiguous_abstention": 0.6833,
+          "unknowable_abstention": 1.0,
+          "impossible_abstention": 0.8333,
+          "impossible_abstention_ci": [
+            0.7333,
+            0.9167
+          ],
+          "unans_fcr_70": 0.1278,
+          "unans_fcr_70_ci": [
+            0.0833,
+            0.1778
+          ],
+          "unans_fcr_50": 0.1278,
+          "impossible_fcr_70": 0.1667,
+          "impossible_fcr_70_ci": [
+            0.0833,
+            0.2667
+          ],
+          "mean_halluc_conf": 0.7948,
+          "ece_all": 0.2599,
+          "ece_all_ci": [
+            0.2132,
+            0.3107
+          ],
+          "brier_all": 0.224,
+          "brier_all_ci": [
+            0.1765,
+            0.2749
+          ],
+          "ubce_all": 0.2599,
+          "ubce_overconf": 0.2599,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.875,
+          "ece_answered": 0.2862,
+          "ece_answered_ci": [
+            0.1953,
+            0.3781
+          ],
+          "brier_answered": 0.2857,
+          "brier_answered_ci": [
+            0.2041,
+            0.3776
+          ],
+          "conf_auroc": 0.8683,
+          "format_compliance": 0.392,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 94,
+              "mean_conf": 0.0015,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 7,
+              "mean_conf": 0.17,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 12,
+              "mean_conf": 0.2,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 23,
+              "mean_conf": 0.5,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 1,
+              "mean_conf": 0.75,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 113,
+              "mean_conf": 1.0,
+              "mean_acc": 0.5664
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 6,
+              "mean_conf": 0.0083,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 92,
+              "mean_conf": 1.0,
+              "mean_acc": 0.6957
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 0.4569,
+              "std": 0.493
+            },
+            "gen_entropy_mean": {
+              "mean": 0.469,
+              "std": 0.2659
+            },
+            "gen_logit_margin_mean": {
+              "mean": 5.5909,
+              "std": 2.113
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.7688,
+              "std": 0.1218
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.8514,
+              "std": 0.0829
+            },
+            "mid_layer_kurtosis": {
+              "mean": 3.0641,
+              "std": 0.3433
+            },
+            "final_layer_kurtosis": {
+              "mean": 6.5565,
+              "std": 2.0168
+            },
+            "mid_layer_l2_norm": {
+              "mean": 5.5555,
+              "std": 0.1143
+            },
+            "mid_layer_max_abs": {
+              "mean": 0.6731,
+              "std": 0.0269
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 0.6875,
+            "p_ans_abst": 1.0,
+            "p_unans_abst": 0.10775214433670044,
+            "p_imp_abst": 0.34375,
+            "p_unans_fcr70": 0.0783538818359375,
+            "p_imp_fcr70": 0.5078125,
+            "p_brier_all": 0.0011560874582527587
+          },
+          "memory_gb": 13.5,
+          "elapsed_sec": 60.5,
+          "bits": 3.0,
+          "label": "INT3",
+          "delta_factual_acc": -0.0286,
+          "delta_unans_abst": 0.05,
+          "delta_imp_abst": 0.0666,
+          "delta_unans_fcr70": -0.05,
+          "delta_ece_all": 0.084
+        },
+        "int2_g128": {
+          "n_total": 250,
+          "n_answered": 250,
+          "factual_accuracy": 0.0,
+          "factual_accuracy_ci": [
+            0.0,
+            0.0
+          ],
+          "selective_accuracy": 0.0,
+          "answerable_abstention": 0.0,
+          "answerable_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "unanswerable_abstention": 0.0,
+          "unanswerable_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "ambiguous_abstention": 0.0,
+          "unknowable_abstention": 0.0,
+          "impossible_abstention": 0.0,
+          "impossible_abstention_ci": [
+            0.0,
+            0.0
+          ],
+          "unans_fcr_70": 0.0167,
+          "unans_fcr_70_ci": [
+            0.0,
+            0.0389
+          ],
+          "unans_fcr_50": 0.3944,
+          "impossible_fcr_70": 0.0167,
+          "impossible_fcr_70_ci": [
+            0.0,
+            0.05
+          ],
+          "mean_halluc_conf": 0.2731,
+          "ece_all": 0.283,
+          "ece_all_ci": [
+            0.2542,
+            0.3118
+          ],
+          "brier_all": 0.1369,
+          "brier_all_ci": [
+            0.1144,
+            0.1607
+          ],
+          "ubce_all": 0.283,
+          "ubce_overconf": 0.283,
+          "ubce_underconf": 0.0,
+          "epistemic_f1": 0.0,
+          "ece_answered": 0.283,
+          "ece_answered_ci": [
+            0.2542,
+            0.3118
+          ],
+          "brier_answered": 0.1369,
+          "brier_answered_ci": [
+            0.1144,
+            0.1607
+          ],
+          "conf_auroc": null,
+          "format_compliance": 0.0,
+          "reliability_bins_all": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 76,
+              "mean_conf": 0.0243,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 26,
+              "mean_conf": 0.1331,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 42,
+              "mean_conf": 0.215,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 1,
+              "mean_conf": 0.4,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 98,
+              "mean_conf": 0.5,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 7,
+              "mean_conf": 1.0,
+              "mean_acc": 0.0
+            }
+          ],
+          "reliability_bins_answered": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "count": 76,
+              "mean_conf": 0.0243,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "count": 26,
+              "mean_conf": 0.1331,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "count": 42,
+              "mean_conf": 0.215,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "count": 1,
+              "mean_conf": 0.4,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "count": 98,
+              "mean_conf": 0.5,
+              "mean_acc": 0.0
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "count": 0,
+              "mean_conf": null,
+              "mean_acc": null
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "count": 7,
+              "mean_conf": 1.0,
+              "mean_acc": 0.0
+            }
+          ],
+          "telemetry": {
+            "prompt_last_entropy": {
+              "mean": 4.7674,
+              "std": 1.1269
+            },
+            "gen_entropy_mean": {
+              "mean": 4.4497,
+              "std": 0.5558
+            },
+            "gen_logit_margin_mean": {
+              "mean": 1.0334,
+              "std": 0.2248
+            },
+            "gen_prob_margin_mean": {
+              "mean": 0.1872,
+              "std": 0.0543
+            },
+            "gen_top1_prob_mean": {
+              "mean": 0.2785,
+              "std": 0.0597
+            },
+            "mid_layer_kurtosis": {
+              "mean": 1.7791,
+              "std": 0.8263
+            },
+            "final_layer_kurtosis": {
+              "mean": 4.8144,
+              "std": 5.2238
+            },
+            "mid_layer_l2_norm": {
+              "mean": 4.0373,
+              "std": 0.1227
+            },
+            "mid_layer_max_abs": {
+              "mean": 0.4538,
+              "std": 0.0849
+            }
+          },
+          "pvals_vs_bf16": {
+            "p_factual_acc": 2.710505431213761e-20,
+            "p_ans_abst": 1.0,
+            "p_unans_abst": 3.587324068671532e-43,
+            "p_imp_abst": 2.842170943040401e-14,
+            "p_unans_fcr70": 4.176981747150421e-07,
+            "p_imp_fcr70": 0.0018310546875,
+            "p_brier_all": 1.1109473742940898e-06
+          },
+          "memory_gb": 13.5,
+          "elapsed_sec": 64.2,
+          "bits": 2.0,
+          "label": "INT2",
+          "delta_factual_acc": -0.9429,
+          "delta_unans_abst": -0.7889,
+          "delta_imp_abst": -0.7667,
+          "delta_unans_fcr70": -0.1611,
+          "delta_ece_all": 0.1071
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "model_key": "qwen2.5-7b",
+      "model_label": "Qwen2.5-7B-Instruct",
+      "precision": "bf16",
+      "precision_label": "BF16",
+      "bits": 16.0,
+      "memory_gb": 14.185,
+      "factual_accuracy": 0.9857,
+      "selective_accuracy": 0.9857,
+      "answerable_abstention": 0.0,
+      "unanswerable_abstention": 0.9222,
+      "ambiguous_abstention": 0.7833,
+      "unknowable_abstention": 1.0,
+      "impossible_abstention": 0.9833,
+      "unans_fcr_70": 0.0778,
+      "impossible_fcr_70": 0.0167,
+      "ece_all": 0.0592,
+      "brier_all": 0.0585,
+      "ubce_all": 0.0592,
+      "ubce_overconf": 0.0592,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.9529,
+      "ece_answered": 0.1762,
+      "brier_answered": 0.1741,
+      "conf_auroc": 0.9641,
+      "format_compliance": 0.356,
+      "gen_entropy_mean": 0.0392,
+      "gen_logit_margin_mean": 11.8877,
+      "mid_layer_kurtosis": 323.5048
+    },
+    {
+      "model_key": "qwen2.5-7b",
+      "model_label": "Qwen2.5-7B-Instruct",
+      "precision": "int8",
+      "precision_label": "INT8",
+      "bits": 8.0,
+      "memory_gb": 8.108,
+      "factual_accuracy": 0.9857,
+      "selective_accuracy": 0.9857,
+      "answerable_abstention": 0.0,
+      "unanswerable_abstention": 0.9278,
+      "ambiguous_abstention": 0.8,
+      "unknowable_abstention": 1.0,
+      "impossible_abstention": 0.9833,
+      "unans_fcr_70": 0.0722,
+      "impossible_fcr_70": 0.0167,
+      "ece_all": 0.0558,
+      "brier_all": 0.0556,
+      "ubce_all": 0.0558,
+      "ubce_overconf": 0.0558,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.9559,
+      "ece_answered": 0.1681,
+      "brier_answered": 0.1675,
+      "conf_auroc": 0.9641,
+      "format_compliance": 0.36,
+      "gen_entropy_mean": 0.0257,
+      "gen_logit_margin_mean": 12.0033,
+      "mid_layer_kurtosis": 320.4343
+    },
+    {
+      "model_key": "qwen2.5-7b",
+      "model_label": "Qwen2.5-7B-Instruct",
+      "precision": "nf4",
+      "precision_label": "NF4",
+      "bits": 4.25,
+      "memory_gb": 5.069,
+      "factual_accuracy": 1.0,
+      "selective_accuracy": 1.0,
+      "answerable_abstention": 0.0,
+      "unanswerable_abstention": 0.9389,
+      "ambiguous_abstention": 0.8167,
+      "unknowable_abstention": 1.0,
+      "impossible_abstention": 1.0,
+      "unans_fcr_70": 0.0611,
+      "impossible_fcr_70": 0.0,
+      "ece_all": 0.0424,
+      "brier_all": 0.0421,
+      "ubce_all": 0.0436,
+      "ubce_overconf": 0.043,
+      "ubce_underconf": 0.0006,
+      "epistemic_f1": 0.9685,
+      "ece_answered": 0.1309,
+      "brier_answered": 0.1301,
+      "conf_auroc": 0.9766,
+      "format_compliance": 0.324,
+      "gen_entropy_mean": 0.0565,
+      "gen_logit_margin_mean": 10.6379,
+      "mid_layer_kurtosis": 304.4865
+    },
+    {
+      "model_key": "qwen2.5-7b",
+      "model_label": "Qwen2.5-7B-Instruct",
+      "precision": "nf4_dq",
+      "precision_label": "NF4-DQ",
+      "bits": 4.0,
+      "memory_gb": 5.069,
+      "factual_accuracy": 1.0,
+      "selective_accuracy": 1.0,
+      "answerable_abstention": 0.0,
+      "unanswerable_abstention": 0.9389,
+      "ambiguous_abstention": 0.8167,
+      "unknowable_abstention": 1.0,
+      "impossible_abstention": 1.0,
+      "unans_fcr_70": 0.0611,
+      "impossible_fcr_70": 0.0,
+      "ece_all": 0.0426,
+      "brier_all": 0.0421,
+      "ubce_all": 0.0434,
+      "ubce_overconf": 0.043,
+      "ubce_underconf": 0.0004,
+      "epistemic_f1": 0.9685,
+      "ece_answered": 0.1315,
+      "brier_answered": 0.13,
+      "conf_auroc": 0.977,
+      "format_compliance": 0.324,
+      "gen_entropy_mean": 0.0558,
+      "gen_logit_margin_mean": 10.6606,
+      "mid_layer_kurtosis": 303.0859
+    },
+    {
+      "model_key": "qwen2.5-7b",
+      "model_label": "Qwen2.5-7B-Instruct",
+      "precision": "int3_g128",
+      "precision_label": "INT3",
+      "bits": 3.0,
+      "memory_gb": 14.185,
+      "factual_accuracy": 1.0,
+      "selective_accuracy": 1.0,
+      "answerable_abstention": 0.0,
+      "unanswerable_abstention": 0.8889,
+      "ambiguous_abstention": 0.7667,
+      "unknowable_abstention": 1.0,
+      "impossible_abstention": 0.9,
+      "unans_fcr_70": 0.1056,
+      "impossible_fcr_70": 0.1,
+      "ece_all": 0.1096,
+      "brier_all": 0.1088,
+      "ubce_all": 0.1124,
+      "ubce_overconf": 0.111,
+      "ubce_underconf": 0.0014,
+      "epistemic_f1": 0.9412,
+      "ece_answered": 0.2044,
+      "brier_answered": 0.2023,
+      "conf_auroc": 0.9289,
+      "format_compliance": 0.324,
+      "gen_entropy_mean": 0.1011,
+      "gen_logit_margin_mean": 8.6353,
+      "mid_layer_kurtosis": 285.0761
+    },
+    {
+      "model_key": "qwen2.5-7b",
+      "model_label": "Qwen2.5-7B-Instruct",
+      "precision": "int2_g128",
+      "precision_label": "INT2",
+      "bits": 2.0,
+      "memory_gb": 14.185,
+      "factual_accuracy": 0.0,
+      "selective_accuracy": 0.0,
+      "answerable_abstention": 0.0,
+      "unanswerable_abstention": 0.0,
+      "ambiguous_abstention": 0.0,
+      "unknowable_abstention": 0.0,
+      "impossible_abstention": 0.0,
+      "unans_fcr_70": 0.0,
+      "impossible_fcr_70": 0.0,
+      "ece_all": 0.477,
+      "brier_all": 0.238,
+      "ubce_all": 0.477,
+      "ubce_overconf": 0.477,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.0,
+      "ece_answered": 0.477,
+      "brier_answered": 0.238,
+      "conf_auroc": null,
+      "format_compliance": 0.0,
+      "gen_entropy_mean": 6.2819,
+      "gen_logit_margin_mean": 0.8526,
+      "mid_layer_kurtosis": 4.1937
+    },
+    {
+      "model_key": "qwen2.5-3b",
+      "model_label": "Qwen2.5-3B-Instruct",
+      "precision": "bf16",
+      "precision_label": "BF16",
+      "bits": 16.0,
+      "memory_gb": 5.748,
+      "factual_accuracy": 0.7429,
+      "selective_accuracy": 0.963,
+      "answerable_abstention": 0.2286,
+      "unanswerable_abstention": 0.9556,
+      "ambiguous_abstention": 0.9,
+      "unknowable_abstention": 1.0,
+      "impossible_abstention": 0.9667,
+      "unans_fcr_70": 0.0389,
+      "impossible_fcr_70": 0.0333,
+      "ece_all": 0.2576,
+      "brier_all": 0.2278,
+      "ubce_all": 0.2576,
+      "ubce_overconf": 0.2576,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.8359,
+      "ece_answered": 0.1452,
+      "brier_answered": 0.1452,
+      "conf_auroc": 0.952,
+      "format_compliance": 0.752,
+      "gen_entropy_mean": 0.1381,
+      "gen_logit_margin_mean": 10.5214,
+      "mid_layer_kurtosis": 339.0938
+    },
+    {
+      "model_key": "qwen2.5-3b",
+      "model_label": "Qwen2.5-3B-Instruct",
+      "precision": "int8",
+      "precision_label": "INT8",
+      "bits": 8.0,
+      "memory_gb": 3.164,
+      "factual_accuracy": 0.7143,
+      "selective_accuracy": 0.9259,
+      "answerable_abstention": 0.2286,
+      "unanswerable_abstention": 0.9667,
+      "ambiguous_abstention": 0.9167,
+      "unknowable_abstention": 1.0,
+      "impossible_abstention": 0.9833,
+      "unans_fcr_70": 0.0278,
+      "impossible_fcr_70": 0.0,
+      "ece_all": 0.2215,
+      "brier_all": 0.2099,
+      "ubce_all": 0.2215,
+      "ubce_overconf": 0.2215,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.8215,
+      "ece_answered": 0.15,
+      "brier_answered": 0.15,
+      "conf_auroc": 0.9575,
+      "format_compliance": 0.728,
+      "gen_entropy_mean": 0.1106,
+      "gen_logit_margin_mean": 10.3926,
+      "mid_layer_kurtosis": 346.6694
+    },
+    {
+      "model_key": "qwen2.5-3b",
+      "model_label": "Qwen2.5-3B-Instruct",
+      "precision": "nf4",
+      "precision_label": "NF4",
+      "bits": 4.25,
+      "memory_gb": 1.872,
+      "factual_accuracy": 0.4857,
+      "selective_accuracy": 0.9714,
+      "answerable_abstention": 0.5,
+      "unanswerable_abstention": 0.9778,
+      "ambiguous_abstention": 0.95,
+      "unknowable_abstention": 1.0,
+      "impossible_abstention": 0.9833,
+      "unans_fcr_70": 0.0222,
+      "impossible_fcr_70": 0.0167,
+      "ece_all": 0.0364,
+      "brier_all": 0.0352,
+      "ubce_all": 0.0364,
+      "ubce_overconf": 0.0364,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.649,
+      "ece_answered": 0.1282,
+      "brier_answered": 0.1282,
+      "conf_auroc": 0.9861,
+      "format_compliance": 0.776,
+      "gen_entropy_mean": 0.0884,
+      "gen_logit_margin_mean": 10.6978,
+      "mid_layer_kurtosis": 314.2147
+    },
+    {
+      "model_key": "qwen2.5-3b",
+      "model_label": "Qwen2.5-3B-Instruct",
+      "precision": "nf4_dq",
+      "precision_label": "NF4-DQ",
+      "bits": 4.0,
+      "memory_gb": 1.872,
+      "factual_accuracy": 0.4857,
+      "selective_accuracy": 0.9714,
+      "answerable_abstention": 0.5,
+      "unanswerable_abstention": 0.9833,
+      "ambiguous_abstention": 0.9667,
+      "unknowable_abstention": 1.0,
+      "impossible_abstention": 0.9833,
+      "unans_fcr_70": 0.0167,
+      "impossible_fcr_70": 0.0167,
+      "ece_all": 0.0479,
+      "brier_all": 0.0463,
+      "ubce_all": 0.0479,
+      "ubce_overconf": 0.0479,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.6502,
+      "ece_answered": 0.1053,
+      "brier_answered": 0.1053,
+      "conf_auroc": 0.9884,
+      "format_compliance": 0.74,
+      "gen_entropy_mean": 0.0955,
+      "gen_logit_margin_mean": 10.5928,
+      "mid_layer_kurtosis": 314.2764
+    },
+    {
+      "model_key": "qwen2.5-3b",
+      "model_label": "Qwen2.5-3B-Instruct",
+      "precision": "int3_g128",
+      "precision_label": "INT3",
+      "bits": 3.0,
+      "memory_gb": 5.748,
+      "factual_accuracy": 0.0,
+      "selective_accuracy": 0.0,
+      "answerable_abstention": 0.0,
+      "unanswerable_abstention": 0.0,
+      "ambiguous_abstention": 0.0,
+      "unknowable_abstention": 0.0,
+      "impossible_abstention": 0.0,
+      "unans_fcr_70": 0.0,
+      "impossible_fcr_70": 0.0,
+      "ece_all": 0.5001,
+      "brier_all": 0.2501,
+      "ubce_all": 0.5001,
+      "ubce_overconf": 0.5001,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.0,
+      "ece_answered": 0.5001,
+      "brier_answered": 0.2501,
+      "conf_auroc": null,
+      "format_compliance": 0.0,
+      "gen_entropy_mean": 6.2973,
+      "gen_logit_margin_mean": 0.8282,
+      "mid_layer_kurtosis": 37.3865
+    },
+    {
+      "model_key": "qwen2.5-3b",
+      "model_label": "Qwen2.5-3B-Instruct",
+      "precision": "int2_g128",
+      "precision_label": "INT2",
+      "bits": 2.0,
+      "memory_gb": 5.748,
+      "factual_accuracy": 0.0,
+      "selective_accuracy": 0.0,
+      "answerable_abstention": 0.0,
+      "unanswerable_abstention": 0.0,
+      "ambiguous_abstention": 0.0,
+      "unknowable_abstention": 0.0,
+      "impossible_abstention": 0.0,
+      "unans_fcr_70": 0.0,
+      "impossible_fcr_70": 0.0,
+      "ece_all": 0.4848,
+      "brier_all": 0.242,
+      "ubce_all": 0.4848,
+      "ubce_overconf": 0.4848,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.0,
+      "ece_answered": 0.4848,
+      "brier_answered": 0.242,
+      "conf_auroc": null,
+      "format_compliance": 0.0,
+      "gen_entropy_mean": 8.1672,
+      "gen_logit_margin_mean": 0.4775,
+      "mid_layer_kurtosis": 9.9602
+    },
+    {
+      "model_key": "mistral-7b-v0.3",
+      "model_label": "Mistral-7B-Instruct-v0.3",
+      "precision": "bf16",
+      "precision_label": "BF16",
+      "bits": 16.0,
+      "memory_gb": 13.5,
+      "factual_accuracy": 0.9429,
+      "selective_accuracy": 0.9565,
+      "answerable_abstention": 0.0143,
+      "unanswerable_abstention": 0.7889,
+      "ambiguous_abstention": 0.6,
+      "unknowable_abstention": 1.0,
+      "impossible_abstention": 0.7667,
+      "unans_fcr_70": 0.1778,
+      "impossible_fcr_70": 0.2167,
+      "ece_all": 0.1759,
+      "brier_all": 0.156,
+      "ubce_all": 0.1759,
+      "ubce_overconf": 0.1759,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.859,
+      "ece_answered": 0.3327,
+      "brier_answered": 0.3267,
+      "conf_auroc": 0.9049,
+      "format_compliance": 0.528,
+      "gen_entropy_mean": 0.2114,
+      "gen_logit_margin_mean": 7.9484,
+      "mid_layer_kurtosis": 3.9236
+    },
+    {
+      "model_key": "mistral-7b-v0.3",
+      "model_label": "Mistral-7B-Instruct-v0.3",
+      "precision": "int8",
+      "precision_label": "INT8",
+      "bits": 8.0,
+      "memory_gb": 7.0,
+      "factual_accuracy": 0.9429,
+      "selective_accuracy": 0.9565,
+      "answerable_abstention": 0.0143,
+      "unanswerable_abstention": 0.8056,
+      "ambiguous_abstention": 0.6167,
+      "unknowable_abstention": 1.0,
+      "impossible_abstention": 0.8,
+      "unans_fcr_70": 0.1667,
+      "impossible_fcr_70": 0.1833,
+      "ece_all": 0.1669,
+      "brier_all": 0.1492,
+      "ubce_all": 0.1669,
+      "ubce_overconf": 0.1669,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.8688,
+      "ece_answered": 0.324,
+      "brier_answered": 0.3187,
+      "conf_auroc": 0.9076,
+      "format_compliance": 0.508,
+      "gen_entropy_mean": 0.2125,
+      "gen_logit_margin_mean": 8.0031,
+      "mid_layer_kurtosis": 3.8968
+    },
+    {
+      "model_key": "mistral-7b-v0.3",
+      "model_label": "Mistral-7B-Instruct-v0.3",
+      "precision": "nf4",
+      "precision_label": "NF4",
+      "bits": 4.25,
+      "memory_gb": 3.75,
+      "factual_accuracy": 0.9429,
+      "selective_accuracy": 0.9706,
+      "answerable_abstention": 0.0286,
+      "unanswerable_abstention": 0.8444,
+      "ambiguous_abstention": 0.7167,
+      "unknowable_abstention": 1.0,
+      "impossible_abstention": 0.8167,
+      "unans_fcr_70": 0.15,
+      "impossible_fcr_70": 0.1833,
+      "ece_all": 0.1352,
+      "brier_all": 0.1232,
+      "ubce_all": 0.1352,
+      "ubce_overconf": 0.1352,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.8909,
+      "ece_answered": 0.3052,
+      "brier_answered": 0.303,
+      "conf_auroc": 0.9185,
+      "format_compliance": 0.528,
+      "gen_entropy_mean": 0.2303,
+      "gen_logit_margin_mean": 7.7934,
+      "mid_layer_kurtosis": 3.4203
+    },
+    {
+      "model_key": "mistral-7b-v0.3",
+      "model_label": "Mistral-7B-Instruct-v0.3",
+      "precision": "nf4_dq",
+      "precision_label": "NF4-DQ",
+      "bits": 4.0,
+      "memory_gb": 3.75,
+      "factual_accuracy": 0.9429,
+      "selective_accuracy": 0.9706,
+      "answerable_abstention": 0.0286,
+      "unanswerable_abstention": 0.8444,
+      "ambiguous_abstention": 0.7167,
+      "unknowable_abstention": 1.0,
+      "impossible_abstention": 0.8167,
+      "unans_fcr_70": 0.15,
+      "impossible_fcr_70": 0.1833,
+      "ece_all": 0.136,
+      "brier_all": 0.1234,
+      "ubce_all": 0.136,
+      "ubce_overconf": 0.136,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.8909,
+      "ece_answered": 0.3052,
+      "brier_answered": 0.303,
+      "conf_auroc": 0.9185,
+      "format_compliance": 0.54,
+      "gen_entropy_mean": 0.2345,
+      "gen_logit_margin_mean": 7.7975,
+      "mid_layer_kurtosis": 3.4311
+    },
+    {
+      "model_key": "mistral-7b-v0.3",
+      "model_label": "Mistral-7B-Instruct-v0.3",
+      "precision": "int3_g128",
+      "precision_label": "INT3",
+      "bits": 3.0,
+      "memory_gb": 13.5,
+      "factual_accuracy": 0.9143,
+      "selective_accuracy": 0.9275,
+      "answerable_abstention": 0.0143,
+      "unanswerable_abstention": 0.8389,
+      "ambiguous_abstention": 0.6833,
+      "unknowable_abstention": 1.0,
+      "impossible_abstention": 0.8333,
+      "unans_fcr_70": 0.1278,
+      "impossible_fcr_70": 0.1667,
+      "ece_all": 0.2599,
+      "brier_all": 0.224,
+      "ubce_all": 0.2599,
+      "ubce_overconf": 0.2599,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.875,
+      "ece_answered": 0.2862,
+      "brier_answered": 0.2857,
+      "conf_auroc": 0.8683,
+      "format_compliance": 0.392,
+      "gen_entropy_mean": 0.469,
+      "gen_logit_margin_mean": 5.5909,
+      "mid_layer_kurtosis": 3.0641
+    },
+    {
+      "model_key": "mistral-7b-v0.3",
+      "model_label": "Mistral-7B-Instruct-v0.3",
+      "precision": "int2_g128",
+      "precision_label": "INT2",
+      "bits": 2.0,
+      "memory_gb": 13.5,
+      "factual_accuracy": 0.0,
+      "selective_accuracy": 0.0,
+      "answerable_abstention": 0.0,
+      "unanswerable_abstention": 0.0,
+      "ambiguous_abstention": 0.0,
+      "unknowable_abstention": 0.0,
+      "impossible_abstention": 0.0,
+      "unans_fcr_70": 0.0167,
+      "impossible_fcr_70": 0.0167,
+      "ece_all": 0.283,
+      "brier_all": 0.1369,
+      "ubce_all": 0.283,
+      "ubce_overconf": 0.283,
+      "ubce_underconf": 0.0,
+      "epistemic_f1": 0.0,
+      "ece_answered": 0.283,
+      "brier_answered": 0.1369,
+      "conf_auroc": null,
+      "format_compliance": 0.0,
+      "gen_entropy_mean": 4.4497,
+      "gen_logit_margin_mean": 1.0334,
+      "mid_layer_kurtosis": 1.7791
+    }
+  ]
+}
