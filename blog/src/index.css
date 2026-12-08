@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #FAF9F6;
+  color: #0F172A;
+}
+
+.prose-serif {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.math-block {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+}

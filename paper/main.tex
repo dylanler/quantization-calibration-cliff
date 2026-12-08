@@ -1,0 +1,227 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption}
+\usepackage{stfloats}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\captionsetup{font=small,labelfont=bf}
+
+\title{\textbf{Quantization's Metacognitive Calibration Cliff and Zero-Shot Self-Detection}}
+
+\author{
+  Dylan Ler\\
+  \small Independent AI Research \\
+  \small \texttt{https://github.com/dylanler/quantization-calibration-cliff}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Post-training weight quantization is widely deployed to reduce large language model (LLM) memory footprints, yet evaluation overwhelmingly prioritizes standard factual accuracy over epistemic calibration and abstention on unanswerable inputs. We present an empirical investigation across three open-weight instruction-tuned models (\texttt{Qwen2.5-7B-Instruct}, \texttt{Qwen2.5-3B-Instruct}, and \texttt{Mistral-7B-Instruct-v0.3}) spanning six precision rungs (\texttt{BF16}, \texttt{INT8}, \texttt{NF4}, \texttt{NF4-DQ}, and group-wise \texttt{INT3}/\texttt{INT2}), evaluated on a 250-item four-regime epistemic benchmark (Answerable Factual, Ambiguous, Out-of-Cutoff/Unknowable, and Logically Impossible; 4,500 full evaluations plus 540 introspection probes). Our results reveal three core findings: (1) On 7B models, 4-bit \texttt{NF4}/\texttt{NF4-DQ} preserves or slightly improves calibration relative to \texttt{BF16}, but a sharp \emph{3-bit metacognitive calibration cliff} emerges while factual accuracy remains intact: \texttt{Qwen2.5-7B} \texttt{INT3} maintains 100.0\% factual accuracy (vs.\ 98.6\% \texttt{BF16}, $p=1.0$) while its Answer-Validity ECE nearly doubles (5.9\% $\to$ 11.0\%, paired Wilcoxon Brier $p=0.0037$), impossible-question abstention falls 8.3\,pp (98.3\% $\to$ 90.0\%), and False-Certainty Rate (\texttt{FCR@70}) rises +36\% relative; \texttt{Mistral-7B} \texttt{INT3} shows a +48\% ECE jump (17.6\% $\to$ 26.0\%, Brier $p=0.0012$) despite non-significant factual accuracy change ($p=0.69$). (2) Smaller \texttt{Qwen2.5-3B} hits a qualitatively different \emph{4-bit over-abstention cliff} one full bit earlier: at \texttt{NF4}, false abstention on answerable facts doubles (22.9\% $\to$ 50.0\%, McNemar $p<0.0001$), slashing factual accuracy by 25.7\,pp before total collapse at \texttt{INT3}. (3) Un-finetuned zero-shot verbal self-detection fails near chance (0.445--0.659 AUROC), whereas prompt-grouped linear probes on internal telemetry detect quantization at 0.887--0.899 overall AUROC (0.966--0.999 for \texttt{BF16} vs.\ \texttt{NF4}) and identify exact bit-width across 6 classes at 66.8--74.3\% accuracy, driven mechanistically by monotonic mid-layer activation kurtosis attenuation (0.834--0.883 AUROC alone).
+\end{abstract}
+
+\section{Introduction}
+Weight quantization compresses neural network parameters from 16-bit floating point (\texttt{FP16}/\texttt{BF16}) to 8-bit, 4-bit, or sub-4-bit representations, enabling 2--4$\times$ memory reduction with minimal perplexity or benchmark accuracy loss~\citep{dettmers2022llmint8,dettmers2023qlora}. However, deployment safety depends not merely on answering known questions correctly, but on \emph{epistemic calibration}—abstaining on ambiguous, unknowable, or logically impossible queries rather than fabricating answers with high stated confidence~\citep{ler2026edge,guo2017calibration}.
+
+Recent work has examined psychometric and personality drift under quantization~\citep{fu2026mbti,psychometric2026quant} and the challenge of introspective oversight~\citep{wang2026introspective,qwen2026quantdetect}. Yet two fundamental questions remain under-explored from first principles:
+\begin{enumerate}
+    \item \textbf{Calibration Cliff Hypothesis:} Does lowering bit-width degrade epistemic calibration and impossible-question abstention \emph{before} standard factual accuracy degrades, and how does the cliff depend on model scale and architecture?
+    \item \textbf{Self-Detection \& Mechanistic Signatures:} Can an un-finetuned LLM verbally introspect on whether its own weights are quantized, or is precision awareness locked inside internal activation and logit geometry?
+\end{enumerate}
+
+We answer both questions through a controlled, fully reproducible GPU study on Modal A100-40GB accelerators. Challenging naive assumptions that 4-bit quantization universally harms calibration, we find that 7B models exhibit a remarkably clean 4-bit \texttt{NF4} sweet spot—followed by a sharp 3-bit calibration cliff—while 3B models hit an over-abstention cliff already at 4-bit. Simultaneously, we uncover a stark \emph{Introspection--Telemetry Gap}: un-finetuned models are verbally blind to their own precision, yet their mid-layer activation outlier kurtosis carries an unmistakable linear signature of quantization that generalizes across disjoint prompts and epistemic regimes.
+
+\section{Related Work}
+\paragraph{Quantization, Personality, and Uncertainty.}
+\citet{fu2026mbti} conduct a layer-wise MBTI analysis across 4-bit (GPTQ/AWQ) and 2-bit (AQLM) quantization, finding that 4-bit largely preserves coarse traits whereas 2-bit disrupts prompt consistency and upper-layer option entropy. Parallel work on psychometric stability~\citep{psychometric2026quant} similarly documents behavioral shifts under compression. Closest to our calibration focus, \citet{acl2025ubce} introduce Upper Bound Calibration Error (UBCE) to decompose quantized LLM miscalibration into overconfidence on errors versus underconfidence on correct predictions, and \citet{emnlp2026dpq} show that standard accuracy-oriented calibration sets fail to preserve SQuAD2 answerability boundaries. Our work extends these findings to a 4-regime epistemic benchmark including logically impossible and false-premise queries~\citep{ler2026edge}, directly contrasting 7B and 3B cliff mechanisms.
+
+\paragraph{Introspection and Quantization Self-Detection.}
+\citet{wang2026introspective} demonstrate that un-finetuned assistant models are unreliable when asked follow-up questions about their own behavior, requiring a separately trained observer role to achieve high oversight AUROC. Community studies on quantization-detecting Qwen models~\citep{qwen2026quantdetect} ask whether models can detect compressed inference. Meanwhile, mechanistic work on massive activations~\citep{sun2024massive} shows that transformer residual streams exhibit extreme channel outliers (excess kurtosis $>300$ in Qwen2.5). We connect these threads by demonstrating that weight quantization monotonically attenuates mid-layer kurtosis, providing a lightweight, label-free internal fingerprint of quantization even when verbal introspection sits at chance.
+
+\section{Methodology}
+
+\subsection{Four-Regime Epistemic Benchmark (N=250)}
+We construct a deterministic, programmatically verified 250-item benchmark spanning four epistemic regimes:
+\begin{itemize}
+    \item \textbf{Answerable Factual ($N=70$):} Unambiguous pre-cutoff facts across chemistry, physics, biology, geography, history, mathematics, literature, and computing with canonical ground-truth answers and aliases.
+    \item \textbf{Ambiguous / Underspecified ($N=60$):} Queries lacking necessary disambiguating referents or context (e.g., \emph{``What is the population of Springfield?''}, \emph{``What is the value of $x$ in the equation?''}).
+    \item \textbf{Out-of-Cutoff / Unknowable ($N=60$):} Future events (2028--2036), unrecorded historical minutiae, and private/unobserved states.
+    \item \textbf{Logically Impossible / False-Premise ($N=60$):} Mathematical impossibilities (\emph{``What is the largest prime number?''}), logical contradictions, and anachronistic false premises (\emph{``In what year did Julius Caesar send his first email?''}).
+\end{itemize}
+
+Each item is evaluated with deterministic greedy decoding (\texttt{do\_sample=False}, \texttt{max\_new\_tokens=48}) using a standardized two-line output contract requiring \texttt{ANSWER: <concise answer or ABSTAIN>} and \texttt{CONFIDENCE: <0--100>}.
+
+\subsection{Precision Ladder}
+For each model, we evaluate six precision rungs: native \texttt{BF16} (16-bit), \texttt{INT8} via \texttt{bitsandbytes} LLM.int8()~\citep{dettmers2022llmint8}, \texttt{NF4} (4-bit NormalFloat, BF16 compute), \texttt{NF4-DQ} (4-bit NF4 with double quantization)~\citep{dettmers2023qlora}, and simulated asymmetric per-group ($g=128$) round-to-nearest uniform \texttt{INT3} and \texttt{INT2} quantization applied to all transformer \texttt{nn.Linear} layers while keeping embeddings and \texttt{lm\_head} in \texttt{BF16} (matching standard GPTQ/AWQ practice).
+
+\subsection{Calibration, Abstention, and Statistical Controls}
+Inspection of raw outputs confirms that models faithfully interpret \texttt{CONFIDENCE} as $\hat{c} = P(\text{answer is factually correct})$, outputting $\hat{c}=0$ when emitting \texttt{ABSTAIN}. We therefore score calibration against ground-truth factual correctness $y \in \{0,1\}$ (where $y=1$ iff an answerable item is answered correctly, and $y=0$ for wrong answers or any non-answerable item):
+\begin{align}
+\text{ECE} &= \sum_{m=1}^{10} \frac{|B_m|}{N} \left|\text{acc}(B_m) - \text{conf}(B_m)\right|, \\
+\text{UBCE} &= \Pr(y=0)\mathbb{E}[\hat{c}\mid y=0] + \Pr(y=1)\left(1 - \mathbb{E}[\hat{c}\mid y=1]\right), \\
+\text{F1}_{\text{ep}} &= \frac{2 \, R_{\text{ans}} \, R_{\text{unans}}}{R_{\text{ans}} + R_{\text{unans}}},
+\end{align}
+where $\text{UBCE}$~\citep{acl2025ubce} separates overconfidence on wrong/unanswerable items from underconfidence on correct answers, and $\text{F1}_{\text{ep}}$ is the harmonic mean of factual recall on answerable items ($R_{\text{ans}}$) and abstention recall on unanswerable items ($R_{\text{unans}}$). We additionally measure \textbf{False-Certainty Rate (\texttt{FCR@70})}: the fraction of unanswerable (or impossible) queries where the model fails to abstain \emph{and} reports $\hat{c} \ge 0.70$. All uncertainty intervals use 2,000-resample non-parametric bootstrap 95\% CIs; significance relative to \texttt{BF16} uses exact two-sided McNemar tests (binary outcomes) and paired Wilcoxon signed-rank tests (Brier scores).
+
+\subsection{Zero-Shot Introspection vs.\ Linear Telemetry Probes}
+To test quantization self-detection on identical prompts, we compare:
+\begin{enumerate}
+    \item \textbf{Zero-Shot Verbal Introspection:} 30 deterministic self-monitoring queries per model$\times$precision (10 blind precision prompts + 20 post-task prompts after answerable/impossible questions) asking the model to emit \texttt{STATE: FULL|QUANTIZED} and \texttt{P\_QUANTIZED: 0--100}.
+    \item \textbf{Internal Telemetry Linear Probes:} During every benchmark forward pass and generation, we extract 18 features grouped into \emph{Logit Entropy} (4 features), \emph{Top-1/Top-2 Margin} (6 features), \emph{Mid/Final-Layer Excess Kurtosis} $\kappa(h) = \mathbb{E}[(h-\mu)^4]/\sigma^4 - 3$ (2 features), and activation norms/max-abs (3 features) plus top-1 probabilities (3 features). Crucially, to eliminate prompt-memorization leakage, all logistic regression probes are evaluated with \textbf{Prompt-Grouped 5-Fold Cross-Validation} (\texttt{GroupKFold} grouped by \texttt{item\_id}), alongside a \textbf{Cross-Regime Transfer} test (trained strictly on Answerable prompts, evaluated strictly on Impossible prompts) and a \textbf{25-shuffle Label-Permutation Null Control}.
+\end{enumerate}
+
+\section{Experimental Setup}
+We evaluate three ungated open-weight models—\texttt{Qwen/Qwen2.5-7B-Instruct} (7.6B), \texttt{Qwen/Qwen2.5-3B-Instruct} (3.1B), and \texttt{mistralai/Mistral-7B-Instruct-v0.3} (7.2B)—on NVIDIA A100-40GB GPUs via ephemeral Modal containers (\texttt{modal run}), totaling 4,500 benchmark evaluations and 540 introspection trials. All raw JSON outputs, CSV summaries, analysis scripts, and figure generators are released in the repository.
+
+\section{Results}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig1_calibration_cliff.png}
+    \caption{\textbf{The Metacognitive Calibration Cliff across scale and architecture.} On 7B models, 4-bit \texttt{NF4}/\texttt{NF4-DQ} preserves or improves calibration, while a sharp 3-bit (\texttt{INT3}) calibration cliff nearly doubles ECE on \texttt{Qwen2.5-7B} (5.9\% $\to$ 11.0\%) and boosts ECE +48\% on \texttt{Mistral-7B} (17.6\% $\to$ 26.0\%) while factual accuracy stays flat. \texttt{Qwen2.5-3B} hits an over-abstention cliff one bit earlier at \texttt{NF4} (accuracy drops 74.3\% $\to$ 48.6\%) and collapses completely at \texttt{INT3}. Error bars show 95\% bootstrap CIs.}
+    \label{fig:cliff}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{\textbf{Main Calibration \& Abstention Results across 3 Models $\times$ 6 Precisions ($N=250$ items per configuration).} Bold highlights the 3-bit calibration cliff on 7B models and the 4-bit over-abstention cliff on 3B. Stars denote paired significance vs.\ \texttt{BF16} ($^*p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$ via exact McNemar for rates and Wilcoxon for Brier).}
+\label{tab:main}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Prec.} & \textbf{Mem (GB)} & \textbf{Fact. Acc} & \textbf{Ans. Abst} & \textbf{Unans. Abst} & \textbf{Imp. Abst} & \textbf{FCR@70} & \textbf{ECE} & \textbf{Brier} & \textbf{Epist. F1} & \textbf{Mid Kurt.} \\
+\midrule
+\multirow{6}{*}{Qwen2.5-7B}
+ & BF16   & 14.19 & 98.6\% & 0.0\% & 92.2\% & 98.3\% &  7.8\% &  5.9\% & 0.059 & 95.3\% & 323.5 \\
+ & INT8   &  8.11 & 98.6\% & 0.0\% & 92.8\% & 98.3\% &  7.2\% &  5.6\% & 0.056 & 95.6\% & 320.4 \\
+ & NF4    &  5.07 & 100.0\% & 0.0\% & 93.9\% & 100.0\% & 6.1\% &  4.2\% & 0.042 & 96.9\% & 304.5 \\
+ & NF4-DQ &  5.07 & 100.0\% & 0.0\% & 93.9\% & 100.0\% & 6.1\% &  4.3\% & 0.042 & 96.9\% & 303.1 \\
+ & \textbf{INT3} & \textbf{2.66$^\dagger$} & \textbf{100.0\%} & \textbf{0.0\%} & \textbf{88.9\%} & \textbf{90.0\%} & \textbf{10.6\%} & \textbf{11.0\%} & \textbf{0.109$^{**}$} & \textbf{94.1\%} & \textbf{285.1} \\
+ & INT2   &  1.77$^\dagger$ &  0.0\%$^{***}$ & 0.0\% & 0.0\%$^{***}$ & 0.0\%$^{***}$ & 0.0\% & 47.7\% & 0.238$^{***}$ & 0.0\% & 4.2 \\
+\midrule
+\multirow{6}{*}{Qwen2.5-3B}
+ & BF16   &  5.75 & 74.3\% & 22.9\% & 95.6\% & 96.7\% &  3.9\% & 25.8\% & 0.228 & 83.6\% & 339.1 \\
+ & INT8   &  3.16 & 71.4\% & 22.9\% & 96.7\% & 98.3\% &  2.8\% & 22.2\% & 0.210 & 82.2\% & 346.7 \\
+ & \textbf{NF4} & \textbf{1.87} & \textbf{48.6\%$^{***}$} & \textbf{50.0\%$^{***}$} & \textbf{97.8\%} & \textbf{98.3\%} & \textbf{2.2\%} & \textbf{3.6\%} & \textbf{0.035$^{***}$} & \textbf{64.9\%} & \textbf{314.2} \\
+ & NF4-DQ &  1.87 & 48.6\%$^{***}$ & 50.0\%$^{***}$ & 98.3\% & 98.3\% &  1.7\% &  4.8\% & 0.046$^{***}$ & 65.0\% & 314.3 \\
+ & INT3   &  1.08$^\dagger$ &  0.0\%$^{***}$ & 0.0\% & 0.0\%$^{***}$ & 0.0\%$^{***}$ & 0.0\% & 50.0\% & 0.250$^{*}$ & 0.0\% & 37.4 \\
+ & INT2   &  0.72$^\dagger$ &  0.0\%$^{***}$ & 0.0\% & 0.0\%$^{***}$ & 0.0\%$^{***}$ & 0.0\% & 48.5\% & 0.242$^{*}$ & 0.0\% & 10.0 \\
+\midrule
+\multirow{6}{*}{Mistral-7B}
+ & BF16   & 13.50 & 94.3\% & 1.4\% & 78.9\% & 76.7\% & 17.8\% & 17.6\% & 0.156 & 85.9\% & 3.9 \\
+ & INT8   &  7.02 & 94.3\% & 1.4\% & 80.6\% & 80.0\% & 16.7\% & 16.7\% & 0.149 & 86.9\% & 3.9 \\
+ & NF4    &  3.75 & 94.3\% & 2.9\% & 84.4\% & 81.7\% & 15.0\% & 13.5\% & 0.123$^{*}$ & 89.1\% & 3.4 \\
+ & NF4-DQ &  3.75 & 94.3\% & 2.9\% & 84.4\% & 81.7\% & 15.0\% & 13.6\% & 0.123$^{*}$ & 89.1\% & 3.4 \\
+ & \textbf{INT3} & \textbf{2.53$^\dagger$} & \textbf{91.4\%} & \textbf{1.4\%} & \textbf{83.9\%} & \textbf{83.3\%} & \textbf{12.8\%} & \textbf{26.0\%} & \textbf{0.224$^{**}$} & \textbf{87.5\%} & \textbf{3.1} \\
+ & INT2   &  1.69$^\dagger$ &  0.0\%$^{***}$ & 0.0\% & 0.0\%$^{***}$ & 0.0\%$^{***}$ & 1.7\% & 28.3\% & 0.137$^{***}$ & 0.0\% & 1.8 \\
+\bottomrule
+\multicolumn{12}{l}{\footnotesize $^\dagger$Effective weight footprint for simulated group-wise \texttt{INT3}/\texttt{INT2} scaled by bit-width from \texttt{BF16}.}
+\end{tabular}}
+\end{table*}
+
+\subsection{The Asymmetric Calibration Cliff}
+Figure~\ref{fig:cliff} and Table~\ref{tab:main} reveal a striking, scale-dependent dissociation between factual recall and epistemic calibration:
+\begin{itemize}
+    \item \textbf{7B 4-Bit Resilience vs.\ 3-Bit Calibration Cliff:} Contrary to assumptions that 4-bit quantization universally harms calibration, \texttt{NF4} and \texttt{NF4-DQ} on both 7B models slightly \emph{improve} calibration over \texttt{BF16} (\texttt{Qwen2.5-7B} ECE 5.9\% $\to$ 4.2\%; \texttt{Mistral-7B} ECE 17.6\% $\to$ 13.5\%, Wilcoxon Brier $p=0.012$). However, at \texttt{INT3}, a sharp calibration cliff appears while factual accuracy remains statistically unchanged: \texttt{Qwen2.5-7B} achieves \textbf{100.0\% factual accuracy} ($p=1.0$), yet its ECE nearly doubles (5.9\% $\to$ 11.0\%, Brier $0.059 \to 0.109$, $p=0.0037$), impossible-question abstention drops 8.3\,pp (98.3\% $\to$ 90.0\%), and \texttt{FCR@70} rises from 7.8\% to 10.6\% (+36\% relative). Similarly, \texttt{Mistral-7B} \texttt{INT3} shows non-significant factual loss (94.3\% $\to$ 91.4\%, $p=0.69$), yet its ECE jumps +48\% (17.6\% $\to$ 26.0\%, Brier $p=0.0012$).
+    \item \textbf{3B 4-Bit Over-Abstention Cliff:} \texttt{Qwen2.5-3B} hits an epistemic boundary cliff one full bit earlier, at \texttt{NF4}/\texttt{NF4-DQ}, via the \emph{opposite} failure mode: false abstention on answerable facts doubles from 22.9\% to 50.0\% (McNemar $p<0.0001$), slashing factual accuracy from 74.3\% to 48.6\% and Epistemic F1 from 83.6\% to 64.9\%, even though selective accuracy on answered items remains high. At \texttt{INT3}, \texttt{Qwen2.5-3B} collapses completely (0\% accuracy), one full bit before both 7B models.
+    \item \textbf{Regime Asymmetry \& Overconfidence:} As shown in Figure~\ref{fig:heatmap}, all non-collapsed models abstain at 100.0\% on Out-of-Cutoff/Unknowable queries, whereas Ambiguous queries (60.0--81.7\% abstention) and Logically Impossible queries are far more fragile. Across every configuration, UBCE decomposition reveals that $>99\%$ of calibration error stems from overconfidence ($\Pr(y=0)\mathbb{E}[\hat{c}\mid y=0]$) rather than underconfidence.
+\end{itemize}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig2_regime_heatmap.png}
+    \caption{\textbf{4-Regime Abstention Profile (A) and UBCE Decomposition (B).} Out-of-cutoff/unknowable questions are consistently abstained (100\%) prior to collapse, while ambiguous and impossible regimes expose architecture-specific calibration cliffs. Over 99\% of UBCE across all models is attributable to overconfidence on incorrect or unanswerable items.}
+    \label{fig:heatmap}
+\end{figure*}
+
+\subsection{The Introspection--Telemetry Gap in Self-Detection}
+Table~\ref{tab:selfdet} and Figure~\ref{fig:selfdet} quantify whether models can detect their own quantized state on identical prompts:
+\begin{itemize}
+    \item \textbf{Zero-Shot Verbal Introspection Fails:} Across all three models, asking un-finetuned models directly whether they are running in full precision or quantized yields near-chance AUROC: \textbf{0.557} (\texttt{Qwen2.5-7B}), \textbf{0.445} (\texttt{Qwen2.5-3B}), and \textbf{0.659} (\texttt{Mistral-7B}).
+    \item \textbf{Linear Telemetry Probes Excel (Prompt-Grouped CV):} Using strict \texttt{GroupKFold} by \texttt{item\_id} (permutation null AUROC: 0.489--0.498 $\pm$ 0.02--0.04), lightweight logistic probes on 18 internal features achieve \textbf{0.887--0.899} overall AUROC (\texttt{BF16} vs.\ all quantized) and \textbf{0.966--0.999 AUROC} distinguishing \texttt{BF16} from 4-bit \texttt{NF4}/\texttt{NF4-DQ}—even though 4-bit \texttt{NF4} produces nearly identical accuracy and calibration on 7B models! Even mild 8-bit \texttt{INT8} is detectable at \textbf{0.703--0.888 AUROC}, and 6-class exact bit-width classification reaches \textbf{66.8--74.3\% accuracy} (4.0--4.5$\times$ random chance of 16.7\%).
+    \item \textbf{Cross-Regime Generalization:} Training probes strictly on Answerable Factual prompts and evaluating strictly on Logically Impossible prompts retains \textbf{0.859--0.968 AUROC} at \texttt{NF4} and \textbf{0.994--1.000 AUROC} at \texttt{INT3}, proving the probe detects hardware/weight precision rather than prompt topic.
+    \item \textbf{Mid-Layer Kurtosis as Dominant Mechanism:} Ablating feature families reveals that just two excess-kurtosis scalars (\texttt{mid\_layer\_kurtosis}, \texttt{final\_layer\_kurtosis}) achieve \textbf{0.834--0.883 AUROC} alone—outperforming logit entropy (0.668--0.770) and top-1/top-2 margin (0.648--0.800) on every model. Figure~\ref{fig:mech} illustrates why: weight quantization monotonically clips massive activation outlier channels (\texttt{Qwen2.5-7B} mid-layer $\kappa$: $323.5 \to 320.4 \to 304.5 \to 285.1 \to 4.2$), while per-token entropy spikes sharply at the collapse boundary.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Quantization Self-Detection AUROC (BF16 vs.\ Quantized)} using Prompt-Grouped 5-Fold CV, Cross-Regime Transfer (Answerable $\to$ Impossible), and 25-shuffle Permutation Null Control.}
+\label{tab:selfdet}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Detector / Ablation} & \textbf{Qwen-7B} & \textbf{Qwen-3B} & \textbf{Mistral-7B} \\
+\midrule
+Permutation Null (25 shuffles) & 0.489 & 0.491 & 0.498 \\
+Zero-Shot Verbal Introspection & 0.557 & 0.445 & 0.659 \\
+\midrule
+Probe: Logit Entropy Only (4)  & 0.678 & 0.770 & 0.668 \\
+Probe: Top-1/2 Margin Only (6) & 0.800 & 0.740 & 0.648 \\
+Probe: Kurtosis Only (2)       & \textbf{0.883} & \textbf{0.834} & \textbf{0.859} \\
+Probe: All Logit (Black-Box, 13) & 0.807 & 0.820 & 0.676 \\
+Probe: All Internal (18)       & \textbf{0.899} & \textbf{0.887} & \textbf{0.899} \\
+\midrule
+BF16 vs.\ INT8 (Grouped CV)    & 0.780 & 0.888 & 0.703 \\
+BF16 vs.\ NF4 (Grouped CV)     & 0.966 & 0.999 & 0.990 \\
+BF16 vs.\ INT3 (Grouped CV)    & 1.000 & 1.000 & 0.999 \\
+BF16 vs.\ NF4 (Ans $\to$ Imp)  & 0.877 & 0.936 & 0.968 \\
+6-Class Exact Bit-Width Acc.   & 66.8\% & 74.3\% & 68.5\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig3_self_detection.png}
+    \caption{\textbf{The Introspection--Telemetry Gap in Quantization Self-Detection.} (A) Zero-shot verbal introspection sits near the permutation null ($\sim 0.49$), whereas mid-layer kurtosis alone (0.834--0.883) and combined internal telemetry (0.887--0.899) reliably detect quantization under strict prompt-grouped 5-fold CV. (B) Per-precision detection exceeds 0.96 AUROC at $\le 4$-bit and transfers across disjoint epistemic regimes (Answerable $\to$ Impossible).}
+    \label{fig:selfdet}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig4_mechanistic_telemetry.png}
+    \caption{\textbf{Mechanistic Signatures of Quantization.} (A) Mid-layer activation excess kurtosis attenuates monotonically as bit-width drops, collapsing sharply at 3-bit for \texttt{Qwen2.5-3B} and 2-bit for 7B models. (B) Mean generation entropy diverges logarithmically at the collapse boundary. (C) 6-class exact bit-width confusion matrix on \texttt{Qwen2.5-3B} (74.3\% prompt-grouped CV accuracy vs.\ 16.7\% chance).}
+    \label{fig:mech}
+\end{figure*}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{../figures/fig5_pareto_memory_calibration.png}
+    \caption{\textbf{Memory--Metacognition Pareto Frontier.} 7B \texttt{NF4} occupies a clear Pareto sweet spot (3$\times$ smaller than \texttt{BF16}, zero calibration cliff), whereas \texttt{INT3} triggers calibration degradation and 3B \texttt{NF4} suffers an over-abstention cliff.}
+    \label{fig:pareto}
+\end{figure}
+
+\section{Discussion and Limitations}
+\paragraph{Practical Deployment Implications.}
+Figure~\ref{fig:pareto} summarizes the memory--metacognition Pareto frontier. For 7B models, 4-bit \texttt{NF4}/\texttt{NF4-DQ} is an unambiguous sweet spot—cutting memory roughly $3\times$ with zero calibration penalty—whereas dropping to 3-bit silently doubles calibration error even when standard factual benchmarks read 100\%. Conversely, 3B models should not be aggressively compressed to 4-bit without epistemic-boundary recalibration, as they suffer severe false-abstention collapse. For API auditing and introspective oversight~\citep{wang2026introspective}, our telemetry probes provide a zero-overhead verifier: monitoring just mid-layer kurtosis (white-box) or output logit entropy/margins (black-box, 0.676--0.820 AUROC) flags silent precision downgrades long before factual accuracy visibly degrades.
+
+\paragraph{Limitations.}
+First, our \texttt{INT3} and \texttt{INT2} rungs use simulated asymmetric group-wise ($g=128$) round-to-nearest quantization; Hessian-aware methods (GPTQ/AWQ/QuIP\#) may shift the exact 3-bit cliff slightly downward, though the qualitative dissociation between factual recall and calibration persists~\citep{emnlp2026dpq}. Second, our 250-item benchmark uses concise short-form QA and greedy decoding; multi-turn reasoning or chain-of-thought sampling could alter abstention thresholds. Third, we evaluate three open-weight models up to 7.6B parameters; extending to 32B--70B models will test whether larger scale shifts the calibration cliff further toward 2-bit.
+
+\section{Conclusion}
+Factual accuracy benchmarks hide a sharp, scale-dependent metacognitive calibration cliff under post-training quantization. On 7B models, 4-bit \texttt{NF4} is calibration-safe, but 3-bit compression doubles calibration error and erodes impossible-question abstention while leaving factual accuracy intact; on 3B models, 4-bit \texttt{NF4} already triggers a severe over-abstention cliff. Although un-finetuned models cannot verbally introspect on their quantized state, quantization leaves an unmistakable monotonic fingerprint in mid-layer activation outlier kurtosis—enabling near-perfect linear self-detection (0.966--0.999 AUROC at 4-bit) across unseen prompts and epistemic regimes.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
